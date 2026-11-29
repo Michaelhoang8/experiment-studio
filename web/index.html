@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Experiment Studio</title>
+    <link rel="stylesheet" href="/lab.css" />
+    <script type="module" src="/lab.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a href="/" class="wordmark"
+        >EXPERIMENT<br />STUDIO<span class="mark" aria-hidden="true">×</span></a
+      >
+      <p class="archive-label">
+        UPWORTHY RESEARCH ARCHIVE<br /><span
+          >2013–2015 · Aggregate package tests</span
+        >
+      </p>
+      <nav>
+        <button id="quality-open">Data quality</button
+        ><a href="/legacy">Aggregate lab</a
+        ><button id="options-open" class="outline">Analysis options</button>
+      </nav>
+    </header>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <main>
+      <section class="archive-overview" aria-labelledby="overview-title">
+        <div class="overview-heading">
+          <h1 id="overview-title">Package <em>experiments</em></h1>
+          <p id="archive-total">Loading the source-bound archive…</p>
+        </div>
+        <div class="ruler-heading">
+          <span>EXPERIMENT CREATION MONTH</span
+          ><button id="all-months">All months</button
+          ><span class="legend"><i></i> Publisher warning window</span>
+        </div>
+        <div
+          id="month-ruler"
+          class="month-ruler"
+          aria-label="Filter by package creation month"
+        ></div>
+        <div class="ruler-labels">
+          <span>JAN 2013</span><span>JAN 2014</span><span>APR 2015</span>
+        </div>
+      </section>
+      <section class="workspace">
+        <aside class="experiment-rail" aria-label="Archive experiments">
+          <label class="search-label"
+            >Find an experiment<input
+              id="search"
+              type="search"
+              placeholder="Headline or source ID"
+              maxlength="120"
+          /></label>
+          <div class="filters">
+            <label
+              >Archive partition<select id="partition">
+                <option value="all">All partitions</option>
+                <option>exploratory</option>
+                <option>holdout</option>
+                <option>confirmatory</option>
+              </select></label
+            ><label
+              >Quality<select id="quality">
+                <option value="eligible">Eligible</option>
+                <option value="excluded">Excluded</option>
+                <option value="notice">Notice window</option>
+                <option value="all">All records</option>
+              </select></label
+            >
+          </div>
+          <div class="list-heading">
+            <span id="list-count">Loading…</span><span>NEWEST FIRST</span>
+          </div>
+          <div id="experiment-list" class="experiment-list"></div>
+          <div class="paging">
+            <button id="previous">Previous</button><span id="page-number"></span
+            ><button id="next">Next</button>
+          </div>
+        </aside>
+        <section class="analysis" aria-label="Selected experiment">
+          <div class="analysis-heading">
+            <div>
+              <span id="selected-meta" class="eyebrow"
+                >SELECT AN EXPERIMENT</span
+              >
+              <h2 id="selected-title">Package comparison</h2>
+            </div>
+            <a id="export" class="outline disabled" aria-disabled="true"
+              >Export analysis</a
+            >
+          </div>
+          <div id="exclusion" class="exclusion" hidden></div>
+          <div class="analysis-tabs" role="tablist" aria-label="Analysis view">
+            <button
+              id="rates-tab"
+              class="active"
+              role="tab"
+              aria-selected="true"
+            >
+              Package rates</button
+            ><button id="contrasts-tab" role="tab" aria-selected="false">
+              Differences</button
+            ><button id="source-tab" role="tab" aria-selected="false">
+              Source records
+            </button>
+          </div>
+          <div class="plot-caption">
+            <span id="plot-caption">Clicks / impressions</span
+            ><span id="confidence-label">95% pointwise Wilson intervals</span>
+          </div>
+          <div id="forest" class="forest" aria-live="polite"></div>
+          <div id="source-records" hidden></div>
+          <div id="analysis-detail" class="analysis-detail"></div>
+          <div class="method-note">
+            <span>INTERPRETATION</span>
+            <p id="method-note">
+              Retrospective aggregate analysis. Original stopping rules and
+              participant assignments are unavailable.
+            </p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <span>Matias, Munger, Aubin Le Quéré &amp; Ebersole · CC BY 4.0</span
+      ><a
+        href="https://upworthy.natematias.com/2024-06-upworthy-archive-update.html"
+        target="_blank"
+        rel="noreferrer"
+        >Publisher’s 2024 quality notice</a
+      ><span>Original OSF version 1 + project-derived exclusions</span>
+    </footer>
+    <dialog id="options" class="drawer">
+      <div class="dialog-heading">
+        <h2>Analysis options</h2>
+        <button
+          class="close"
+          data-close="options"
+          aria-label="Close analysis options"
+        >
+          ×
+        </button>
+      </div>
+      <p class="drawer-intro">
+        All other packages versus one comparator. A changed comparator creates a
+        different analysis family.
+      </p>
+      <div id="drawer-notice" role="status" aria-live="polite"></div>
+      <form id="analysis-form">
+        <label>Comparator<select id="baseline"></select></label
+        ><label
+          >Nominal confidence<select id="alpha">
+            <option value="0.1">90%</option>
+            <option value="0.05" selected>95%</option>
+            <option value="0.01">99%</option>
+          </select></label
+        ><label
+          >Retrospective analysis question<textarea
+            id="question"
+            rows="3"
+            maxlength="1000"
+          >
+How do package click-through rates differ from the source-order comparator?</textarea
+          ></label
+        ><button id="save-plan" type="submit" class="primary">
+          Save specification
+        </button>
+      </form>
+      <section class="plan-state">
+        <span id="plan-status">UNSAVED RETROSPECTIVE SPECIFICATION</span>
+        <p id="plan-info">
+          Saving is not preregistration. Source counts and the entire contrast
+          family are bound to each version.
+        </p>
+        <div class="plan-actions">
+          <button id="freeze-plan" disabled>Freeze version</button
+          ><a id="plan-export" class="disabled" aria-disabled="true"
+            >Export frozen analysis</a
+          ><button id="new-plan">New specification</button>
+        </div>
+        <ol id="plan-history"></ol>
+      </section>
+      <details>
+        <summary>Saved specifications</summary>
+        <div id="saved-plans"></div>
+      </details>
+      <div class="drawer-methods">
+        <h3>Methods</h3>
+        <p>
+          Package rates: pointwise Wilson. Differences: Newcombe Wilson. Family
+          intervals: Bonferroni adjustment. P-values: two-sided pooled z, or
+          Fisher exact for sparse expected counts, with Holm correction.
+        </p>
+        <p>
+          One experiment per family. Archive searches and changed comparators
+          are not covered by that correction.
+        </p>
+      </div>
+    </dialog>
+    <dialog id="quality-dialog" class="quality-dialog">
+      <div class="dialog-heading">
+        <h2>Archive quality</h2>
+        <button
+          class="close"
+          data-close="quality-dialog"
+          aria-label="Close archive quality"
+        >
+          ×
+        </button>
+      </div>
+      <div id="quality-content"></div>
+      <p class="quality-limit">
+        The warning window is applied to any arm’s creation date, inclusively,
+        from 25 June 2013 through 10 January 2014. Source timezone is unknown.
+        This is a project-derived flag based on the publisher notice, not a
+        corrected publisher archive.
+      </p>
+    </dialog>
+  </body>
+</html>

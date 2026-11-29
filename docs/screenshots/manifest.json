@@ -1,0 +1,142 @@
+{
+  "capture_method": "Actual running app through parent CUA; no image generation",
+  "review_record": "evidence/browser-review.json",
+  "review_sha256_lf": "b9e362d0b44b6fa7af61e60c2abe888992f5492818830e25ef145382597e0e54",
+  "screenshots": [
+    {
+      "file": "docs/screenshots/packages.jpg",
+      "context": "Real confirmatory experiment 553082bb3734610024bb0000: six packages, 12,141 impressions, 56 clicks; first source row comparator, 95% pointwise Wilson intervals.",
+      "sha256": "4659c5a7159ee263548255be97609c59e2b3c5b816cc39ccb8ee803a2f545419",
+      "captured_at_utc": "2026-11-29T22:06:24.604661+00:00",
+      "capture": "full-page",
+      "requested_viewport": [
+        1280,
+        720
+      ],
+      "width": 1265,
+      "height": 1844,
+      "bytes": 231225,
+      "hash_mode": "exact bytes"
+    },
+    {
+      "file": "docs/screenshots/differences.jpg",
+      "context": "Five actual package comparisons against A, pointwise and Bonferroni family intervals, Holm-adjusted p-values. Climate search returns 233 eligible tests.",
+      "sha256": "00c45b694e502959c3bf6d823271d5735de317e758fafa6acd83d07a7beb96b0",
+      "captured_at_utc": "2026-11-29T22:06:54.242350+00:00",
+      "capture": "full-page",
+      "requested_viewport": [
+        1280,
+        720
+      ],
+      "width": 1265,
+      "height": 1686,
+      "bytes": 221922,
+      "hash_mode": "exact bytes"
+    },
+    {
+      "file": "docs/screenshots/source-records.jpg",
+      "context": "Expanded original CSV row 11099; publisher fields, image identifier and input SHA are visible. Publisher significance is explicitly not a p-value.",
+      "sha256": "746b3f31c1ab25338d6176ca7ae129a8bef46b59c99708c76fc5fe9da288a5c9",
+      "captured_at_utc": "2026-11-29T22:07:05.226280+00:00",
+      "capture": "full-page",
+      "requested_viewport": [
+        1280,
+        720
+      ],
+      "width": 1265,
+      "height": 1909,
+      "bytes": 228402,
+      "hash_mode": "exact bytes"
+    },
+    {
+      "file": "docs/screenshots/archive-quality.jpg",
+      "context": "Actual aggregate exclusions: 25,424 eligible, 7,019 in the publisher warning window, with combined blocker groups shown.",
+      "sha256": "b75ccc3a8316a86f062dbe37dc8e256154f1559d5fb5e016b9d5beb00eff5eb5",
+      "captured_at_utc": "2026-11-29T22:08:49.804205+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 71866,
+      "hash_mode": "exact bytes"
+    },
+    {
+      "file": "docs/screenshots/specification.jpg",
+      "context": "Browser-saved revision 1 at 95%, revised to 99% in revision 2, frozen as revision 3. An attempted freeze with unsaved changes was rejected.",
+      "sha256": "9156214dea7de4d64d177828123253f77c3713ebbcac3a0813ad20dd47327037",
+      "captured_at_utc": "2026-11-29T22:08:33.070316+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        1280,
+        720
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 59656,
+      "hash_mode": "exact bytes"
+    },
+    {
+      "file": "docs/screenshots/excluded.jpg",
+      "context": "Publisher-warning experiment 52b4f4d2d242ed3b640001c5 retains source counts and withholds outcome comparisons.",
+      "sha256": "c89ac53e101b12e1dc44ff567992142bc4f1f0456b5b3bc1679d774f76900b98",
+      "captured_at_utc": "2026-11-29T22:14:01.288854+00:00",
+      "capture": "full-page",
+      "requested_viewport": [
+        1280,
+        720
+      ],
+      "width": 1265,
+      "height": 1053,
+      "bytes": 122071,
+      "hash_mode": "exact bytes"
+    },
+    {
+      "file": "docs/screenshots/mobile.jpg",
+      "context": "Actual 390 by 844 CSS-pixel viewport, exact-ID search; document width 375 with no page overflow.",
+      "sha256": "fbc3c1244d427c954bd07feb593175f645118eb9a2fe2e0fe500a32380dd1f8a",
+      "captured_at_utc": "2026-11-29T22:10:15.240542+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        390,
+        844
+      ],
+      "width": 375,
+      "height": 812,
+      "bytes": 39431,
+      "hash_mode": "exact bytes"
+    },
+    {
+      "file": "docs/screenshots/mobile-differences.jpg",
+      "context": "Actual narrow-screen package difference chart with source row, point estimate and Holm p-value.",
+      "sha256": "9d176ac31fd8b3d0259cd9983938dc6114f7257cfe2a7da007d40d898375804d",
+      "captured_at_utc": "2026-11-29T22:10:23.092636+00:00",
+      "capture": "viewport",
+      "requested_viewport": [
+        390,
+        844
+      ],
+      "width": 375,
+      "height": 812,
+      "bytes": 39547,
+      "hash_mode": "exact bytes"
+    },
+    {
+      "file": "docs/screenshots/legacy.jpg",
+      "context": "Preserved aggregate lab calculates authored A=100/1000 and B=125/1000 inputs: difference 2.50 percentage points and 95% interval approximately -0.28 to 5.27.",
+      "sha256": "392751b5526bac5246f7cab351060b8b1b73488e96d566e97262b54e75406465",
+      "captured_at_utc": "2026-11-29T22:14:00.952596+00:00",
+      "capture": "full-page",
+      "requested_viewport": [
+        1280,
+        720
+      ],
+      "width": 1265,
+      "height": 1110,
+      "bytes": 72614,
+      "hash_mode": "exact bytes"
+    }
+  ]
+}

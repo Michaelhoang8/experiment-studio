@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.gz binary
+*.png binary
+*.jpg binary
+*.webm binary
+*.mp4 binary
+*.ttf binary
+web/fonts/*-OFL.txt -text -whitespace
+archive/LICENSE-CC-BY-4.0.txt -text -whitespace

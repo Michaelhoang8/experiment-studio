@@ -1,0 +1,75 @@
+@font-face {
+  font-family: Sora;
+  src: url("/fonts/sora.ttf") format("truetype");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif";
+  src: url("/fonts/sourceserif4.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root,
+body,
+body[data-app="experiments"] {
+  color-scheme: dark;
+  --bg: #1c1015;
+  --panel: #25171c;
+  --paper: #25171c;
+  --ink: #f1ded5;
+  --text: #f1ded5;
+  --muted: #b69b9e;
+  --line: #51353c;
+  --accent: #ffa082;
+  --blue: #a8bedf;
+  --gold: #e2bb8d;
+  background: #1c1015 !important;
+  color: #f1ded5 !important;
+  font-family: Sora, sans-serif !important;
+}
+body * {
+  font-family: inherit;
+}
+h1,
+h2,
+h3 {
+  font-family: "Source Serif", serif !important;
+}
+main,
+section,
+.panel,
+.card,
+article,
+aside,
+header,
+details,
+table,
+td,
+th {
+  background-color: transparent !important;
+  color: inherit;
+}
+input,
+select,
+textarea {
+  background: #25171c !important;
+  color: #f1ded5 !important;
+  border-color: #51353c !important;
+}
+button {
+  background: #ffa082 !important;
+  color: #31151b !important;
+}
+button.subtle {
+  background: transparent !important;
+  color: #ffa082 !important;
+}
+body[data-app="experiments"] #notice,
+body[data-app="experiments"] #notice.error {
+  background: #43232e !important;
+  color: #ffd2c1 !important;
+}
+svg text {
+  fill: #b69b9e !important;
+}

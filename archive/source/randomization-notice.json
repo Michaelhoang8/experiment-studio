@@ -1,0 +1,14 @@
+{
+  "publisher": "Upworthy Research Archive / Cornell University",
+  "url": "https://upworthy.natematias.com/2024-06-upworthy-archive-update.html",
+  "blob_api": "https://api.github.com/repos/natematias/upworthy-archive/git/blobs/d288c725b4ba38157d1558a09655be3aa1b10609",
+  "git_blob": "d288c725b4ba38157d1558a09655be3aa1b10609",
+  "notice_markdown_sha256": "9f4a41be0ff399ce9c841cff2a2b9894389064a6ce47cab5e827731066ae3a53",
+  "reviewed_on": "2026-11-29",
+  "risk_start_date_inclusive": "2013-06-25",
+  "risk_end_date_inclusive": "2014-01-10",
+  "timestamp_semantics": "Package creation timestamps have unknown timezone; no UTC conversion or participant event time is inferred.",
+  "policy": "Project-derived risk flag: exclude an entire experiment from inferentially eligible views if any arm creation calendar date falls in the inclusive notice window. Preserve raw arms and show flagged tests in the quality view.",
+  "provenance_limit": "Official OSF source files retrieved are version 1, May 2021 and do not contain the 2024 problem flag. The project flag is derived from the publisher notice, not supplied by these files.",
+  "uncertainty": "Publisher reports likely systematic randomization problems; the suspected cache cause is a hypothesis, not established forensic proof."
+}

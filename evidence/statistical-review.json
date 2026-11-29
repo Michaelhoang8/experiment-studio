@@ -1,0 +1,22 @@
+{
+  "reviewer": "analytics_engineering",
+  "status": "no material numerical finding within reviewed source scope",
+  "scope": "Read-only formula and statistical interpretation review of lab/statistics.py; no live browser/service/database actions or edits to statistical code.",
+  "executed_numeric_tests": false,
+  "reviewed": [
+    "Wilson score interval algebra and clipping",
+    "Newcombe independent-Wilson B-minus-A lower/upper component signs",
+    "Sparse expected-cell Fisher versus pooled two-sided z choice",
+    "Holm stable sorting and cumulative step-down adjustment mapped to original order",
+    "Bonferroni alpha divided by all non-comparator arms for separate family intervals",
+    "Explicit retrospective aggregate-data/stopping/independence caveats and no cross-search multiplicity claim",
+    "Blocked cases withhold inferential comparisons and rate intervals"
+  ],
+  "observations": [
+    "allocation_diagnostic also rejects observed arm counts below five even when expected counts would meet the usual approximation condition; this is conservative unavailability, not false significance."
+  ],
+  "source_sha256": {
+    "lab/statistics.py": "7ad6a15036c33722e2fb03dae3478ceb5bae1f6f5740014898eb700fea27baff"
+  },
+  "owner_evidence_note": "The owner retains its separately executed independent reconciliation. This peer review does not claim execution of those tests or numerical results."
+}

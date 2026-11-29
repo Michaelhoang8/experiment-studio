@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "at": "2026-11-29T22:03:04.268870+00:00",
+  "scope": "Three actual subprocess runs of the independent all-source oracle against separately mutated evidence files. Publisher sources and the live database are read-only.",
+  "cases": [
+    {
+      "mutation": "missing_case",
+      "rejected": true,
+      "reason": "Missing, duplicated, reordered or altered qualification cases"
+    },
+    {
+      "mutation": "wrong_probability",
+      "rejected": true,
+      "reason": "p_value differs"
+    },
+    {
+      "mutation": "changed_implementation",
+      "rejected": true,
+      "reason": "Analysis implementation binding differs"
+    }
+  ]
+}

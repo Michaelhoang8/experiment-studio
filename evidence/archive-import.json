@@ -1,0 +1,252 @@
+{
+  "arms": 150817,
+  "experiments": 32487,
+  "fingerprint": "16a29d87b5589aceb1303468de046e5738e9144e2f25b0e45fc967c7d35c432b",
+  "policy": {
+    "notice_sha256": "9f4a41be0ff399ce9c841cff2a2b9894389064a6ce47cab5e827731066ae3a53",
+    "risk_end": "2014-01-10",
+    "risk_start": "2013-06-25",
+    "version": 1
+  },
+  "projection_sha256": "80f4d0b79851b7c89c7bb68411959b7d5aa126bf8b9362c71f838ab98d84b739",
+  "sources": [
+    {
+      "bytes": 14260949,
+      "partition": "exploratory",
+      "sha256": "8368313b060f4015a0c6fb34e6d788163cee29554144aba9390b14922eb9d8ce"
+    },
+    {
+      "bytes": 14174776,
+      "partition": "holdout",
+      "sha256": "93832660b831aca16bbe314c60dba4a6815b0a5f9cdded1217671cfbfa5186ea"
+    },
+    {
+      "bytes": 66517697,
+      "partition": "confirmatory",
+      "sha256": "b2a88288c88f2b67d40413c9bdbebe79a1c0b5d9a9354180549f59f3bfff685f"
+    }
+  ],
+  "totals": {
+    "experiments": 32487,
+    "arms": 150817,
+    "impressions": 538272878,
+    "clicks": 8182674,
+    "notice_flagged": 7019,
+    "eligible": 25424
+  },
+  "months": [
+    {
+      "month": "2013-01",
+      "experiments": 12,
+      "flagged": 0,
+      "eligible": 12
+    },
+    {
+      "month": "2013-02",
+      "experiments": 173,
+      "flagged": 0,
+      "eligible": 173
+    },
+    {
+      "month": "2013-03",
+      "experiments": 311,
+      "flagged": 0,
+      "eligible": 311
+    },
+    {
+      "month": "2013-04",
+      "experiments": 564,
+      "flagged": 0,
+      "eligible": 564
+    },
+    {
+      "month": "2013-05",
+      "experiments": 543,
+      "flagged": 0,
+      "eligible": 543
+    },
+    {
+      "month": "2013-06",
+      "experiments": 992,
+      "flagged": 293,
+      "eligible": 698
+    },
+    {
+      "month": "2013-07",
+      "experiments": 1163,
+      "flagged": 1163,
+      "eligible": 0
+    },
+    {
+      "month": "2013-08",
+      "experiments": 1195,
+      "flagged": 1195,
+      "eligible": 0
+    },
+    {
+      "month": "2013-09",
+      "experiments": 1192,
+      "flagged": 1192,
+      "eligible": 0
+    },
+    {
+      "month": "2013-10",
+      "experiments": 1002,
+      "flagged": 1002,
+      "eligible": 0
+    },
+    {
+      "month": "2013-11",
+      "experiments": 971,
+      "flagged": 971,
+      "eligible": 0
+    },
+    {
+      "month": "2013-12",
+      "experiments": 977,
+      "flagged": 977,
+      "eligible": 0
+    },
+    {
+      "month": "2014-01",
+      "experiments": 960,
+      "flagged": 226,
+      "eligible": 724
+    },
+    {
+      "month": "2014-02",
+      "experiments": 1129,
+      "flagged": 0,
+      "eligible": 1112
+    },
+    {
+      "month": "2014-03",
+      "experiments": 1094,
+      "flagged": 0,
+      "eligible": 1078
+    },
+    {
+      "month": "2014-04",
+      "experiments": 1195,
+      "flagged": 0,
+      "eligible": 1195
+    },
+    {
+      "month": "2014-05",
+      "experiments": 1145,
+      "flagged": 0,
+      "eligible": 1145
+    },
+    {
+      "month": "2014-06",
+      "experiments": 1500,
+      "flagged": 0,
+      "eligible": 1500
+    },
+    {
+      "month": "2014-07",
+      "experiments": 1637,
+      "flagged": 0,
+      "eligible": 1637
+    },
+    {
+      "month": "2014-08",
+      "experiments": 1931,
+      "flagged": 0,
+      "eligible": 1931
+    },
+    {
+      "month": "2014-09",
+      "experiments": 2385,
+      "flagged": 0,
+      "eligible": 2385
+    },
+    {
+      "month": "2014-10",
+      "experiments": 2508,
+      "flagged": 0,
+      "eligible": 2508
+    },
+    {
+      "month": "2014-11",
+      "experiments": 1814,
+      "flagged": 0,
+      "eligible": 1814
+    },
+    {
+      "month": "2014-12",
+      "experiments": 1679,
+      "flagged": 0,
+      "eligible": 1679
+    },
+    {
+      "month": "2015-01",
+      "experiments": 1249,
+      "flagged": 0,
+      "eligible": 1249
+    },
+    {
+      "month": "2015-02",
+      "experiments": 1140,
+      "flagged": 0,
+      "eligible": 1140
+    },
+    {
+      "month": "2015-03",
+      "experiments": 1045,
+      "flagged": 0,
+      "eligible": 1045
+    },
+    {
+      "month": "2015-04",
+      "experiments": 981,
+      "flagged": 0,
+      "eligible": 981
+    }
+  ],
+  "quality": [
+    {
+      "blockers": "[]",
+      "experiments": 25424
+    },
+    {
+      "blockers": "[\"publisher_notice_window\"]",
+      "experiments": 7017
+    },
+    {
+      "blockers": "[\"missing_image_identifier\"]",
+      "experiments": 43
+    },
+    {
+      "blockers": "[\"publisher_notice_window\",\"fewer_than_two_arms\"]",
+      "experiments": 2
+    },
+    {
+      "blockers": "[\"missing_headline\"]",
+      "experiments": 1
+    }
+  ],
+  "partitions": [
+    {
+      "partition": "confirmatory",
+      "experiments": 22743,
+      "arms": 105551,
+      "impressions": 376529158,
+      "clicks": 5741684
+    },
+    {
+      "partition": "exploratory",
+      "experiments": 4873,
+      "arms": 22666,
+      "impressions": 81024151,
+      "clicks": 1231208
+    },
+    {
+      "partition": "holdout",
+      "experiments": 4871,
+      "arms": 22600,
+      "impressions": 80719569,
+      "clicks": 1209782
+    }
+  ]
+}

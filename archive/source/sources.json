@@ -1,0 +1,54 @@
+{
+  "retrieved_at": "2026-11-29T21:22:35.153962+00:00",
+  "dataset": "Upworthy Research Archive",
+  "publisher": "Cornell University / Matias, Munger, Aubin Le Quere, Ebersole",
+  "license": "CC BY 4.0",
+  "license_statement": "https://upworthy.natematias.com/",
+  "archive": "https://osf.io/jd64p/",
+  "files": [
+    {
+      "partition": "exploratory",
+      "file": "archive/source/exploratory.csv.gz",
+      "publisher_filename": "upworthy-archive-exploratory-packages-03.12.2020.csv",
+      "osf_file_id": "608ff67f5533b40296e21e5a",
+      "osf_version": 1,
+      "metadata_url": "https://api.osf.io/v2/files/608ff67f5533b40296e21e5a/",
+      "download_url": "https://osf.io/download/3vqmp/",
+      "publisher_modified_at": "2021-05-03T13:11:27.711690",
+      "original_bytes": 14260949,
+      "original_sha256": "8368313b060f4015a0c6fb34e6d788163cee29554144aba9390b14922eb9d8ce",
+      "gzip_bytes": 3047535,
+      "gzip_sha256": "20653528f2779818c32186df24fbf804b2f7dc15c0267e8fa21d3b410e8ea103"
+    },
+    {
+      "partition": "holdout",
+      "file": "archive/source/holdout.csv.gz",
+      "publisher_filename": "upworthy-archive-holdout-packages-03.12.2020.csv",
+      "osf_file_id": "608ff68c5533b4028ee21eb8",
+      "osf_version": 1,
+      "metadata_url": "https://api.osf.io/v2/files/608ff68c5533b4028ee21eb8/",
+      "download_url": "https://osf.io/download/ynf3k/",
+      "publisher_modified_at": "2021-05-03T13:11:41.000460",
+      "original_bytes": 14174776,
+      "original_sha256": "93832660b831aca16bbe314c60dba4a6815b0a5f9cdded1217671cfbfa5186ea",
+      "gzip_bytes": 3086786,
+      "gzip_sha256": "602dd61b468a7635d887e96b45dafcfc81b209a5e56ad6550a28d6b74c649393"
+    },
+    {
+      "partition": "confirmatory",
+      "file": "archive/source/confirmatory.csv.gz",
+      "publisher_filename": "upworthy-archive-confirmatory-packages-03.12.2020.csv",
+      "osf_file_id": "608ff6aa5533b40295e207bf",
+      "osf_version": 1,
+      "metadata_url": "https://api.osf.io/v2/files/608ff6aa5533b40295e207bf/",
+      "download_url": "https://osf.io/download/vy8mj/",
+      "publisher_modified_at": "2021-05-03T13:12:10.614589",
+      "original_bytes": 66517697,
+      "original_sha256": "b2a88288c88f2b67d40413c9bdbebe79a1c0b5d9a9354180549f59f3bfff685f",
+      "gzip_bytes": 12958114,
+      "gzip_sha256": "c5acaff9d8bf5470be3a0a442ad186ae57c52965fe8e874d9f4a6d5056d4d6de"
+    }
+  ],
+  "transformation": "Lossless gzip wrappers only. Dataset names retain original publisher exploratory/holdout/confirmatory labels; this retrospective project is not a registered report.",
+  "randomization_notice": "archive/source/randomization-notice.json"
+}

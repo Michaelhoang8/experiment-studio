@@ -1,0 +1,29 @@
+{
+  "employer": "EQ Bank / Equitable Bank",
+  "title": "Data Scientist, Growth (12 month contract)",
+  "location": "Toronto",
+  "workplace": "hybrid",
+  "contract": "12 months",
+  "seniority": "6+ years; technical stretch reference, not applicant eligibility",
+  "primary_url": "https://jobs.lever.co/eqbank/6d858052-8862-47b5-a25e-5915424c6691",
+  "primary_api": "https://api.lever.co/v0/postings/eqbank/6d858052-8862-47b5-a25e-5915424c6691?mode=json",
+  "api_sha256": "4a453baebfbefc3f1732c2d0aabca70f569d1c7b3b9cea28177ac97502e08fe0",
+  "verified_at": "2026-11-29T21:22:23.404897+00:00",
+  "api_created_at_utc": "2026-10-23T14:07:34.865000+00:00",
+  "date_note": "API creation timestamp is recorded as such, not assumed to be a separate editorial posting date.",
+  "status": "Live official API response and employer board/apply listing verified. Direct HTML web reader returned 403; API supplied the actual current posting.",
+  "summary": "Build growth analytics and experiment measurement, including A/B tests, holdouts, uplift and causal methods. Use Python/SQL, reproducible workflows, model validation and stakeholder communication.",
+  "mapping": {
+    "measurement": "Real aggregate A/B archive, explicit retrospective assumptions, interval and multiplicity methods",
+    "data_quality": "Source-bound ingestion, publisher randomization-risk notice and SQL conservation",
+    "reproducibility": "Immutable analysis specifications, independent numerical checks, CI and source-linked exports"
+  },
+  "outside_scope": [
+    "Bank customer data",
+    "Production deployment/cloud migration",
+    "Real-time experimentation service",
+    "Individual-level or sequential participant logs",
+    "Financial recommendations"
+  ],
+  "relationship": "Independent portfolio project; no employer affiliation or contact."
+}

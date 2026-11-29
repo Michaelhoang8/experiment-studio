@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "at": "2026-11-29T21:53:44.010882+00:00",
+  "source_rows": 150817,
+  "experiments": 32487,
+  "sources": [
+    {
+      "partition": "exploratory",
+      "rows": 22666,
+      "impressions": 81024151,
+      "clicks": 1231208,
+      "raw_sha256": "8368313b060f4015a0c6fb34e6d788163cee29554144aba9390b14922eb9d8ce"
+    },
+    {
+      "partition": "holdout",
+      "rows": 22600,
+      "impressions": 80719569,
+      "clicks": 1209782,
+      "raw_sha256": "93832660b831aca16bbe314c60dba4a6815b0a5f9cdded1217671cfbfa5186ea"
+    },
+    {
+      "partition": "confirmatory",
+      "rows": 105551,
+      "impressions": 376529158,
+      "clicks": 5741684,
+      "raw_sha256": "b2a88288c88f2b67d40413c9bdbebe79a1c0b5d9a9354180549f59f3bfff685f"
+    }
+  ],
+  "multi_date_experiments": 712,
+  "notice_boundary_straddling_ids": [
+    "51c8d8f5a79ffb6b69003a87",
+    "51c8dd080dd197251e003e78",
+    "51c8dd6ebd57ec7514003ec7",
+    "52b33285398b1b895a004386"
+  ],
+  "cases": 413,
+  "numerical_checks": 9848,
+  "comparison_methods": {
+    "pooled_z": 1300,
+    "fisher": 8
+  },
+  "maximum_absolute_errors": {
+    "rates": 0.0,
+    "wilson": 2.7755575615628914e-17,
+    "p_value": 4.690692279041286e-15,
+    "difference": 0.0,
+    "newcombe": 2.7755575615628914e-17,
+    "family_interval": 3.122502256758253e-17,
+    "holm": 2.5091040356528538e-14,
+    "allocation_statistic": 0.0,
+    "allocation_p": 0.0
+  },
+  "cases_sha256": "aa410e7bf622e56d7b16805b45bda7f3a84805cead974782299cb2b7e79bdb8d",
+  "scope": "All source/SQLite fields and experiment projections; fixed real-data analysis cases. No app imports. Independent Wilson and chi-square implementation paths; Fisher shares SciPy. Not a proof of original randomization or stopping behavior."
+}

@@ -1,0 +1,76 @@
+{
+  "status": "Local qualification and actual CUA workflows passed; hosted CI pending publication",
+  "at": "2026-11-29",
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "project_python": "Python 3.13.17",
+    "node": "v24.20.0"
+  },
+  "checks": {
+    "python_unittest": {
+      "command": ".venv/Scripts/python -m unittest discover -s tests -v",
+      "passed": 35,
+      "includes": "14 retained legacy tests, 16 archive/numerical/transaction tests, 5 actual-HTTP test methods with multiple boundary requests"
+    },
+    "node_test": {
+      "command": "node --test",
+      "passed": 11,
+      "includes": "7 actual UI-handler ownership/accessibility tests with host doubles and 4 retained REST transport tests"
+    },
+    "javascript_syntax": "passed, legacy and new UI files",
+    "full_reconciliation": {
+      "source_rows": 150817,
+      "experiment_projections": 32487,
+      "real_data_cases": 413,
+      "contrasts": 1308,
+      "numerical_checks": 9848,
+      "maximum_absolute_error": 2.5091040356528538e-14,
+      "report": "evidence/independent-reconciliation.json"
+    },
+    "process_recovery": {
+      "actual_owned_process_deaths": 2,
+      "report": "evidence/process-recovery.json"
+    },
+    "sql": {
+      "status": "passed",
+      "report": "evidence/sql-reconciliation.json",
+      "scope": "Actual SQL conservation, component composition, foreign keys and contiguous ordinal checks; observed EXPLAIN plan"
+    },
+    "oracle_mutations": {
+      "status": "passed",
+      "rejected": 3,
+      "report": "evidence/oracle-mutations.json"
+    }
+  },
+  "hosted_ci": {
+    "status": "authored, not yet executed for this rebuild",
+    "workflow": ".github/workflows/test.yml",
+    "browser": "Playwright 1.58.0 / Chromium / Ubuntu 24.04; actual recording and downloads planned in CI"
+  },
+  "local_browser": {
+    "status": "passed",
+    "method": "Parent CUA, actual running app and native downloads",
+    "screenshots": 9,
+    "review": "evidence/browser-review.json",
+    "export_verification": "evidence/browser-export-verification.json",
+    "sqlite_history_verification": "evidence/browser-sqlite-verification.json",
+    "mobile": {
+      "requested_viewport": [
+        390,
+        844
+      ],
+      "document_width": 375,
+      "page_horizontal_overflow": false
+    },
+    "limits": "No local Playwright run or local video recording claimed. Hosted recording remains pending actual CI execution."
+  },
+  "notes": [
+    "Publisher source bytes are genuine; parser/HTTP/concurrency/XSS fixtures are controlled and separately labeled.",
+    "Tests validate code and data handling, not original randomization or historical stopping assumptions."
+  ],
+  "peer_reviews": [
+    "evidence/statistical-review.json",
+    "evidence/transaction-review.json"
+  ]
+}

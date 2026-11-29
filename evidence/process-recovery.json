@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "at": "2026-11-29T21:53:46.769955+00:00",
+  "scope": "Real child process termination and SQLite recovery on nine controlled test arms. No publisher or browser evidence is substituted.",
+  "cases": [
+    {
+      "phase": "before_commit",
+      "terminated_owned_pid": 37216,
+      "rows_after_death": 0,
+      "integrity_check": "ok",
+      "rows_after_retry": 9,
+      "repeat_import_same_report": true
+    },
+    {
+      "phase": "after_commit_before_ack",
+      "terminated_owned_pid": 35192,
+      "rows_after_death": 9,
+      "integrity_check": "ok",
+      "rows_after_retry": 9,
+      "repeat_import_same_report": true
+    }
+  ]
+}

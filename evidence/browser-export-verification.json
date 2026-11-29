@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "at": "2026-11-29T22:10:57.271718+00:00",
+  "scope": "Actual supplied download bytes reconciled directly to publisher CSV rows and separate statistical paths; no app imports. Fisher shares SciPy.",
+  "files": [
+    {
+      "file": "evidence/browser-analysis.json",
+      "bytes": 13231,
+      "sha256": "7dbaddc05ef560022fa5ad0a5a5c6d198ec190dc693c957f92e2a8f8f2967e49",
+      "source_test_id": "553082bb3734610024bb0000",
+      "publisher_csv_sha256": "b2a88288c88f2b67d40413c9bdbebe79a1c0b5d9a9354180549f59f3bfff685f",
+      "source_rows": [
+        11099,
+        11100,
+        11101,
+        11209,
+        100594,
+        100639
+      ],
+      "input_sha256": "f4a65d25a084f940680a3325935d460d31b91f220da832c7cefd6f2c8d2b637b",
+      "alpha": 0.05,
+      "comparator_uid": "confirmatory:11099",
+      "maximum_absolute_numeric_error": 4.718447854656915e-16,
+      "frozen_history_checked": false
+    },
+    {
+      "file": "evidence/browser-frozen-analysis.json",
+      "bytes": 21375,
+      "sha256": "4d585de6242810e501e36864e2653a828390c0fe2dc493c57bda1a0776d242d1",
+      "source_test_id": "553082bb3734610024bb0000",
+      "publisher_csv_sha256": "b2a88288c88f2b67d40413c9bdbebe79a1c0b5d9a9354180549f59f3bfff685f",
+      "source_rows": [
+        11099,
+        11100,
+        11101,
+        11209,
+        100594,
+        100639
+      ],
+      "input_sha256": "f4a65d25a084f940680a3325935d460d31b91f220da832c7cefd6f2c8d2b637b",
+      "alpha": 0.01,
+      "comparator_uid": "confirmatory:11099",
+      "maximum_absolute_numeric_error": 4.718447854656915e-16,
+      "frozen_history_checked": true
+    }
+  ]
+}

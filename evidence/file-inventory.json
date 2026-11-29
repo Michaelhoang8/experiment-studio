@@ -1,0 +1,530 @@
+{
+  "scope": "All tracked and unignored repository files except this inventory; canonical LF for project text, exact publisher license/font/media bytes",
+  "files": {
+    ".gitattributes": {
+      "sha256": "04c41703db06a0c1d7db02ff16a8d2cb3c2761c0c6cc94187335b572b692d76f",
+      "bytes": 183,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    ".github/workflows/test.yml": {
+      "sha256": "d59994f1070919f2c466cdd8a271228f91c0a25cd7d5c57c0085a44bceb57ed1",
+      "bytes": 2974,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    ".gitignore": {
+      "sha256": "212073fcff969b13eb1624addd689b7b7c7796913a6916f6a3c0f61cd74477c7",
+      "bytes": 74,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "LICENSE": {
+      "sha256": "1d50fc1d5bc41f20410342f62b9d0bf49d4008004898a32d1ee685956dda9203",
+      "bytes": 1292,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "README.md": {
+      "sha256": "e7c4e75f0bee7fa3bd265e01929cd310f4a4181025a71b05a8f9e72244fff3c8",
+      "bytes": 8255,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "archive/ATTRIBUTION.md": {
+      "sha256": "c329527d5de50b4e306e7bfa5dabae6e3e6cfed8a9bc90086a8c0d89a47ab062",
+      "bytes": 1474,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "archive/LICENSE-CC-BY-4.0.txt": {
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "bytes": 18657,
+      "hash_mode": "exact bytes"
+    },
+    "archive/source/confirmatory.csv.gz": {
+      "sha256": "c5acaff9d8bf5470be3a0a442ad186ae57c52965fe8e874d9f4a6d5056d4d6de",
+      "bytes": 12958114,
+      "hash_mode": "exact bytes"
+    },
+    "archive/source/exploratory.csv.gz": {
+      "sha256": "20653528f2779818c32186df24fbf804b2f7dc15c0267e8fa21d3b410e8ea103",
+      "bytes": 3047535,
+      "hash_mode": "exact bytes"
+    },
+    "archive/source/holdout.csv.gz": {
+      "sha256": "602dd61b468a7635d887e96b45dafcfc81b209a5e56ad6550a28d6b74c649393",
+      "bytes": 3086786,
+      "hash_mode": "exact bytes"
+    },
+    "archive/source/randomization-notice.json": {
+      "sha256": "d0a08c5bea6fa94ecf983a73d6d97ec170b95bc7bbcdf305561937b2c2c5b1c0",
+      "bytes": 1288,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "archive/source/sources.json": {
+      "sha256": "f535bffbd1bfd2e483c7f4ad7adc55c50a3cb4c5ac03e1345570b7d43047f7c9",
+      "bytes": 2654,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "check_js.py": {
+      "sha256": "26fad7364182afbcedbc7ddb681ae17aacd2c2259cad9a6a2c93de8d0396ffac",
+      "bytes": 217,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "docs/ARCHITECTURE.md": {
+      "sha256": "dee7c725000f783d88bebe91761a83fbc67dfa26fb40b39b83e58373d480f18f",
+      "bytes": 4263,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "docs/INTERVIEW.md": {
+      "sha256": "85334f5c9e0f53355157033e6fcfd5250816979ab835724a6813c76104f19255",
+      "bytes": 3658,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "docs/LEGACY.md": {
+      "sha256": "233ac262aed6a982093cc522e685fe204d0a276b37a9f98aff123e67fd38c4e0",
+      "bytes": 2743,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "docs/METHODS.md": {
+      "sha256": "b0e59166ff9c85393aa36675962037810aecc3476c940195a9fbe5c4ba0957d5",
+      "bytes": 5965,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "docs/PROVENANCE.md": {
+      "sha256": "98262c874ff3cf67714215e95b3a5c68a634eb945f070135f978519f24502e39",
+      "bytes": 5021,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "docs/RUNBOOK.md": {
+      "sha256": "b51305de278d147b0738293b18d23cd652ebdf77b0321404f3b3f258f38ca20f",
+      "bytes": 4102,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "docs/THREAT_MODEL.md": {
+      "sha256": "660421ce763f89419ef2458b07a0e71c97488254004315e6dc1ea4be6845c4c6",
+      "bytes": 1815,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "docs/app.png": {
+      "sha256": "ffa20fe5031e2a522432a73a7825c5d8d3e66a5c7aa16ee810896dc0e0568db2",
+      "bytes": 66763,
+      "hash_mode": "exact bytes"
+    },
+    "docs/job-source.json": {
+      "sha256": "14266636893d02aa3fb2517812081575f29c23b74cb1f5fde792d05b2f77a032",
+      "bytes": 1819,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "docs/screenshots/archive-quality.jpg": {
+      "sha256": "b75ccc3a8316a86f062dbe37dc8e256154f1559d5fb5e016b9d5beb00eff5eb5",
+      "bytes": 71866,
+      "hash_mode": "exact bytes"
+    },
+    "docs/screenshots/differences.jpg": {
+      "sha256": "00c45b694e502959c3bf6d823271d5735de317e758fafa6acd83d07a7beb96b0",
+      "bytes": 221922,
+      "hash_mode": "exact bytes"
+    },
+    "docs/screenshots/excluded.jpg": {
+      "sha256": "c89ac53e101b12e1dc44ff567992142bc4f1f0456b5b3bc1679d774f76900b98",
+      "bytes": 122071,
+      "hash_mode": "exact bytes"
+    },
+    "docs/screenshots/legacy.jpg": {
+      "sha256": "392751b5526bac5246f7cab351060b8b1b73488e96d566e97262b54e75406465",
+      "bytes": 72614,
+      "hash_mode": "exact bytes"
+    },
+    "docs/screenshots/manifest.json": {
+      "sha256": "da59a330420ab9cfb038acfa98a60134bfaa5e27178aabae19a7eaf1cc882f48",
+      "bytes": 5214,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "docs/screenshots/mobile-differences.jpg": {
+      "sha256": "9d176ac31fd8b3d0259cd9983938dc6114f7257cfe2a7da007d40d898375804d",
+      "bytes": 39547,
+      "hash_mode": "exact bytes"
+    },
+    "docs/screenshots/mobile.jpg": {
+      "sha256": "fbc3c1244d427c954bd07feb593175f645118eb9a2fe2e0fe500a32380dd1f8a",
+      "bytes": 39431,
+      "hash_mode": "exact bytes"
+    },
+    "docs/screenshots/packages.jpg": {
+      "sha256": "4659c5a7159ee263548255be97609c59e2b3c5b816cc39ccb8ee803a2f545419",
+      "bytes": 231225,
+      "hash_mode": "exact bytes"
+    },
+    "docs/screenshots/source-records.jpg": {
+      "sha256": "746b3f31c1ab25338d6176ca7ae129a8bef46b59c99708c76fc5fe9da288a5c9",
+      "bytes": 228402,
+      "hash_mode": "exact bytes"
+    },
+    "docs/screenshots/specification.jpg": {
+      "sha256": "9156214dea7de4d64d177828123253f77c3713ebbcac3a0813ad20dd47327037",
+      "bytes": 59656,
+      "hash_mode": "exact bytes"
+    },
+    "evidence/README.md": {
+      "sha256": "f55ca97819a5bf8430d989ac77ffae61c044ab107200bc084e59f3cdf8e42cd7",
+      "bytes": 1758,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/analysis-cases.json.gz": {
+      "sha256": "aa410e7bf622e56d7b16805b45bda7f3a84805cead974782299cb2b7e79bdb8d",
+      "bytes": 529479,
+      "hash_mode": "exact bytes"
+    },
+    "evidence/archive-import.json": {
+      "sha256": "f9298b015a2b3bbbfde2d650392e8f9a6fe6db92ae0d7d7546dd8bfc7d274145",
+      "bytes": 5034,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/browser-analysis.json": {
+      "sha256": "7dbaddc05ef560022fa5ad0a5a5c6d198ec190dc693c957f92e2a8f8f2967e49",
+      "bytes": 13231,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/browser-export-verification.json": {
+      "sha256": "c1acc3cc0f140170bf1fabd2990d3859c99580ada588ab0f62f0abebf1cfa9a2",
+      "bytes": 1644,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/browser-frozen-analysis.json": {
+      "sha256": "4d585de6242810e501e36864e2653a828390c0fe2dc493c57bda1a0776d242d1",
+      "bytes": 21375,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/browser-review.json": {
+      "sha256": "b9e362d0b44b6fa7af61e60c2abe888992f5492818830e25ef145382597e0e54",
+      "bytes": 5331,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/browser-sqlite-verification.json": {
+      "sha256": "c22105c3c7a7d18f2853abeff69c22e708ba4500ba6a4dc7e6d2220285af3209",
+      "bytes": 419,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/independent-reconciliation.json": {
+      "sha256": "babb61441fe8be5d9cc5a01f4424ee00cb9e3e4b4b7123ede1af9dd5e043a4e1",
+      "bytes": 1755,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/oracle-mutations.json": {
+      "sha256": "bacb2bc9baa9faa3de738a60295fab6835502490d9be05bedf5f105259c24b18",
+      "bytes": 664,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/process-recovery.json": {
+      "sha256": "c7e522bce07726a55c03cc1a453430e937b68ed60c4037e6b743f34248a6bc14",
+      "bytes": 662,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/source-profile.json": {
+      "sha256": "3aa8bbcbb1bad7a0abf44e5fd57023972bfd87e2e11e0b284af82a60f945ff23",
+      "bytes": 1910,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/sql-reconciliation.json": {
+      "sha256": "e804d8f1d82d212c773c9230b9bb97e92b3238982e5ddb9bc0b3d62ef03e9709",
+      "bytes": 1787,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/statistical-review.json": {
+      "sha256": "9c97bacddd85ab7f6fdfcdfcc46daeb97a39a3b06b0968f00032bfee80302667",
+      "bytes": 1414,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/transaction-review.json": {
+      "sha256": "fa452caad0e33d68db49edbbbda12d8a063cc5c290f4e6411ca576c64de45380",
+      "bytes": 1230,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/validation.json": {
+      "sha256": "87c025a7a496c4a20021423188234245403ef64e69e49b35910d9238cfc35a3b",
+      "bytes": 2894,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "examples/request.json": {
+      "sha256": "9befc816bcf4bd653734993da7325d68ed0bba1007c94c3c74c662ef0080b404",
+      "bytes": 176,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "extraction.json": {
+      "sha256": "41796071300aa45385ba156b952e5caf1d139e0a8a89290c0e295aacfcc2918b",
+      "bytes": 667,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "lab/__init__.py": {
+      "sha256": "bd9c6aac19af2671bb7054dd1b37033bdb35ca923e75c7c638a12ba90ce6c545",
+      "bytes": 83,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "lab/archive.py": {
+      "sha256": "07e0a78a75349dba041122143adf1a64ea8982a1119342d45e4adab014e984e4",
+      "bytes": 16835,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "lab/http.py": {
+      "sha256": "6f08ed5636151791fc4b76d180a9d5792a8eaf1927e8e398d2018385011ce9a8",
+      "bytes": 8993,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "lab/plans.py": {
+      "sha256": "02a106fb62f7cdebf90144efdc8bef5e513133fb3922204fe1497da22472925a",
+      "bytes": 6500,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "lab/statistics.py": {
+      "sha256": "7ad6a15036c33722e2fb03dae3478ceb5bae1f6f5740014898eb700fea27baff",
+      "bytes": 6946,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/__init__.py": {
+      "sha256": "36dcd7c50e914334af14d1338958dcb41234b956e5b0f5a66b752f4fd0efb9ca",
+      "bytes": 49,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/capabilities.py": {
+      "sha256": "06754c468c38fc6198bf0c8e4fcf21df3f6f3b577873c449a9e1d63ca21edfea",
+      "bytes": 1142,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/db.py": {
+      "sha256": "9d77987c6bb608358779d605c21d8e4b865364bce9988e2526081d3b088eae6b",
+      "bytes": 936,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/json_input.py": {
+      "sha256": "112e77f64bfd9175b4ef55cbc5eb07e690978c872bf7281a38509632adc4f551",
+      "bytes": 2544,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/ml_apps.py": {
+      "sha256": "42a5a98d2607421a9e41cbbec4d38fe3207db5bfcc39610174ada802e240b626",
+      "bytes": 501,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/server.py": {
+      "sha256": "8f7ceb50cb60ff9f3451dced024fd4c2a3cb9cb86faa9ef0df5b02981f87760b",
+      "bytes": 10344,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/services.py": {
+      "sha256": "801d4e5b6328593594f6fa3868a2b47656acab2ddc58f5e8137b62996696b3da",
+      "bytes": 3426,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/static/app.js": {
+      "sha256": "ebfd86c190978ee2cb9d9e0e5b880c2c26357bd5bc518ef66ef5f8ad977551d3",
+      "bytes": 11427,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/static/capabilities.js": {
+      "sha256": "71f4fe1a78b12ab4286e98ed8a645af2d6c5356479adb43b44b1c269c23cda4d",
+      "bytes": 16035,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/static/identities.css": {
+      "sha256": "68c9dbd9082d42628e6deb2cea68efdab5f5f1c9ee440f63060a1ae65b4ee72f",
+      "bytes": 30799,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/static/identities.js": {
+      "sha256": "1bc29b98ee0fb986a8dd27624e2d5c9c4812519f9df2840aebc08f5fd47fdd11",
+      "bytes": 9547,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/static/index.html": {
+      "sha256": "4e9900905ee1ecec01d2190c9fe80ef5962ea2d163483a9f1ac18235c0e8c933",
+      "bytes": 3594,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/static/observatory.css": {
+      "sha256": "72208e3f0703333893fda88d93130ee6934c53a76f11e0682a70791e0386c5bf",
+      "bytes": 15671,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/static/observatory.js": {
+      "sha256": "0f3318919c78cc04e2765b28f1222563b93e36ee9e07d1c2b3f9ebe8282a01a6",
+      "bytes": 6089,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/static/rest_transport.js": {
+      "sha256": "f71741ec2631feea45b46ff5d247232409bfb9fdb58b8ffcc873c8d8a4aecca3",
+      "bytes": 1950,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/static/style.css": {
+      "sha256": "bd58c622578c6e9ee06a9007ddba19669d9eb1902b3e7562610ccb2cd1837577",
+      "bytes": 5671,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "portfolio/validation.py": {
+      "sha256": "605a985f11e89df1ae00bd0b7f3dd538d8e55bfc15e85daed0e3363b36eb6df1",
+      "bytes": 629,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "queries/conservation.sql": {
+      "sha256": "c7635c37b1263bc41c048b7b50d44ffdd16ae258e60d6c93564d69601297e362",
+      "bytes": 1042,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "queries/package_components.sql": {
+      "sha256": "ce272223035efb6a940acf586c6ee8fab800625e21680cdcd877fadc79d80446",
+      "bytes": 826,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "requirements.txt": {
+      "sha256": "a328fd1cf5402fff8e0c87457272ce115b5d520c34a563236609c7b586729435",
+      "bytes": 27,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "run.py": {
+      "sha256": "190c6406ffacc9b57a2424ac393314c88056245e866a5d47b69c1993c242f1bc",
+      "bytes": 130,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/build_archive.py": {
+      "sha256": "a9da3dc5b7523d1f9bf0bd4aa2512b34adcb0dc4c4a202b43ca64a084f1ec871",
+      "bytes": 1007,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/fetch_archive.py": {
+      "sha256": "fcd02681b108fe22284629164def6a42da0467f30836c2e52ec86368d84bfdc1",
+      "bytes": 4886,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/finalize_evidence.py": {
+      "sha256": "131396fa6913a9399e81c9aba9055684e46e65b7a5587aae8539739846f66829",
+      "bytes": 2802,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/qualify_analysis.py": {
+      "sha256": "7608934c9166a8638c4cd632f4721718fcac89084f6da5726f990b7826b7b269",
+      "bytes": 2468,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/qualify_lifecycle.py": {
+      "sha256": "aea6e36b413d6e26b0b7fa8c6e8bbdb6d9461c68c4fabb760f30914533e51457",
+      "bytes": 3880,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/qualify_oracle_mutations.py": {
+      "sha256": "f9f560f0f8a53f569afd758077eb41859d0e5f52d94ffe3c43fcd1749e98c19e",
+      "bytes": 2923,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/verify_archive.py": {
+      "sha256": "8d6661e949ff6e5600eba639b757bf64b83f6883f94e9d281ccc2fbf16670763",
+      "bytes": 14026,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/verify_browser.py": {
+      "sha256": "daf3eaeb3a2b3676adc7cad4b8a2bc3da3a0064776870db7f5362f205eda49f6",
+      "bytes": 11626,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/verify_browser_exports.py": {
+      "sha256": "04b4807ef2007f6653f87327c3a969a513f30ecbdba882cc6b6bd7c8e759b54c",
+      "bytes": 8890,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/verify_saved_browser_state.py": {
+      "sha256": "4f9d6a3e63b8812d1cf9ff3cd44d106492d558fe01f938c324bb92a0f89c9c9d",
+      "bytes": 2286,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "scripts/verify_sql.py": {
+      "sha256": "4a3c8c3ee03ba31e718c87cdb3f0c4792c1a4a5fd1595c27f26ddda48768c6fb",
+      "bytes": 2586,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "tests/archive_fixture.py": {
+      "sha256": "523e7b1bddcc6661238dccf9850d0b59c94afa1a72d2c071ab13883eb8ecd68f",
+      "bytes": 1766,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "tests/test_archive.py": {
+      "sha256": "78d7af47fa4d294616b3561fc468a0d1ec634eb05a60dc509f3c2a7bf31ffc68",
+      "bytes": 13762,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "tests/test_archive_http.py": {
+      "sha256": "e06428872fb1a518d894dfc716e6c3e0a566ac3faa4cf881776ce239b18490ca",
+      "bytes": 6422,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "tests/test_capabilities.py": {
+      "sha256": "78aca9abee55ea03fbbc2c0c9d4f377ed6ac1e1c551d50fe3778a49c5005c577",
+      "bytes": 893,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "tests/test_json_input.py": {
+      "sha256": "d161c957ac8cf4d0f1007095d984f227f0c7d880fa932ef85ae539887b0b7d82",
+      "bytes": 3097,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "tests/test_portfolio.py": {
+      "sha256": "a32be3ac588351bdcaff32b3a09a19532f4408d529eefde0db888c363f3c7381",
+      "bytes": 4713,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "tests/test_standalone.py": {
+      "sha256": "9da7c5e118d097a8716859d3a89fec0dc2a664f53b549036aa0a713681f77af0",
+      "bytes": 2727,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "tests/ui_archive.test.cjs": {
+      "sha256": "f906af1735041f37d564c5d0a95a0c88282fb56459a55e54d69c1cd03d297266",
+      "bytes": 7957,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "tests/ui_rest_transport.test.cjs": {
+      "sha256": "bbf86fa34be485084ca349f193aed1986c4c40d6a5e4af35e0fc45073deb0189",
+      "bytes": 3025,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "web/app.js": {
+      "sha256": "8736e6982d6669598d9b2b6d38953888c82c735b76840f15df71d7e5e975c9e0",
+      "bytes": 24799,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "web/fonts/sora-OFL.txt": {
+      "sha256": "ba0b9729c9428ba79a0459ab8ec575791b51509dbec213e383d0316d37fec299",
+      "bytes": 4385,
+      "hash_mode": "exact bytes"
+    },
+    "web/fonts/sora.ttf": {
+      "sha256": "84ff7096ae3ec6c8be47d906d1a0ba4de7f2ce78c615275c77301964a316e16c",
+      "bytes": 111400,
+      "hash_mode": "exact bytes"
+    },
+    "web/fonts/sources.json": {
+      "sha256": "3e75aa79a2ae04e769835cfa0b8c904767212e5012019ba311881653a9d9d1ac",
+      "bytes": 1339,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "web/fonts/sourceserif4-OFL.txt": {
+      "sha256": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9",
+      "bytes": 4400,
+      "hash_mode": "exact bytes"
+    },
+    "web/fonts/sourceserif4.ttf": {
+      "sha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+      "bytes": 1209508,
+      "hash_mode": "exact bytes"
+    },
+    "web/index.html": {
+      "sha256": "ef9427ae2a1c57a9aa37d30055068fcfde0953ed28b66d0ae3f50e03afdf0e09",
+      "bytes": 8331,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "web/legacy-dark.css": {
+      "sha256": "d0c995ac8fda7401d5b4a6d58b069e5102e90f877ff0cc443c051d38655519b9",
+      "bytes": 1366,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "web/style.css": {
+      "sha256": "92d39255f7babdb5daa2e370ae0a380b2608d34a3d7a097fa800c1d946b38a35",
+      "bytes": 18125,
+      "hash_mode": "UTF-8 text with LF line endings"
+    }
+  }
+}

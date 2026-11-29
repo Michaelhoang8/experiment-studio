@@ -1,0 +1,514 @@
+{
+  "specification": {
+    "id": "2f5550d3-4b39-4550-9fe0-ceb1708362a4",
+    "test_id": "553082bb3734610024bb0000",
+    "revision": 3,
+    "status": "frozen",
+    "payload": {
+      "alpha": 0.01,
+      "archive_fingerprint": "16a29d87b5589aceb1303468de046e5738e9144e2f25b0e45fc967c7d35c432b",
+      "baseline_uid": "confirmatory:11099",
+      "family": [
+        "confirmatory:11100",
+        "confirmatory:11101",
+        "confirmatory:11209",
+        "confirmatory:100594",
+        "confirmatory:100639"
+      ],
+      "input_sha256": "f4a65d25a084f940680a3325935d460d31b91f220da832c7cefd6f2c8d2b637b",
+      "kind": "retrospective",
+      "method_binding": {
+        "scipy": "1.16.3",
+        "source_sha256": {
+          "lab/archive.py": "07e0a78a75349dba041122143adf1a64ea8982a1119342d45e4adab014e984e4",
+          "lab/statistics.py": "7ad6a15036c33722e2fb03dae3478ceb5bae1f6f5740014898eb700fea27baff"
+        },
+        "version": "aggregate-inference-v1"
+      },
+      "methods": {
+        "differences": "Newcombe independent-Wilson intervals, package minus comparator",
+        "family_intervals": "Bonferroni-adjusted Newcombe intervals; approximate nominal family coverage",
+        "p_values": "Holm adjustment across all other packages versus the declared comparator",
+        "rates": "Pointwise Wilson intervals",
+        "scope": "One experiment only; no adjustment across archive searches or changed comparators"
+      },
+      "question": "Compare all six archived climate packages against source-row A; report the full family of differences and uncertainty without attributing effects to headlines alone.",
+      "test_id": "553082bb3734610024bb0000"
+    },
+    "create_digest": "920af66fb0a97d937a3e6938ed459d2ced40b56c7f247cd3d731912d3ec1a2d7",
+    "created_at": "2026-11-29T22:08:12.498724+00:00",
+    "history": [
+      {
+        "plan_id": "2f5550d3-4b39-4550-9fe0-ceb1708362a4",
+        "revision": 1,
+        "action": "created",
+        "at": "2026-11-29T22:08:12.498724+00:00",
+        "payload": {
+          "alpha": 0.05,
+          "archive_fingerprint": "16a29d87b5589aceb1303468de046e5738e9144e2f25b0e45fc967c7d35c432b",
+          "baseline_uid": "confirmatory:11099",
+          "family": [
+            "confirmatory:11100",
+            "confirmatory:11101",
+            "confirmatory:11209",
+            "confirmatory:100594",
+            "confirmatory:100639"
+          ],
+          "input_sha256": "f4a65d25a084f940680a3325935d460d31b91f220da832c7cefd6f2c8d2b637b",
+          "kind": "retrospective",
+          "method_binding": {
+            "scipy": "1.16.3",
+            "source_sha256": {
+              "lab/archive.py": "07e0a78a75349dba041122143adf1a64ea8982a1119342d45e4adab014e984e4",
+              "lab/statistics.py": "7ad6a15036c33722e2fb03dae3478ceb5bae1f6f5740014898eb700fea27baff"
+            },
+            "version": "aggregate-inference-v1"
+          },
+          "methods": {
+            "differences": "Newcombe independent-Wilson intervals, package minus comparator",
+            "family_intervals": "Bonferroni-adjusted Newcombe intervals; approximate nominal family coverage",
+            "p_values": "Holm adjustment across all other packages versus the declared comparator",
+            "rates": "Pointwise Wilson intervals",
+            "scope": "One experiment only; no adjustment across archive searches or changed comparators"
+          },
+          "question": "Compare all six archived climate packages against source-row A; report the full family of differences and uncertainty without attributing effects to headlines alone.",
+          "test_id": "553082bb3734610024bb0000"
+        }
+      },
+      {
+        "plan_id": "2f5550d3-4b39-4550-9fe0-ceb1708362a4",
+        "revision": 2,
+        "action": "revise",
+        "at": "2026-11-29T22:08:21.602583+00:00",
+        "payload": {
+          "alpha": 0.01,
+          "archive_fingerprint": "16a29d87b5589aceb1303468de046e5738e9144e2f25b0e45fc967c7d35c432b",
+          "baseline_uid": "confirmatory:11099",
+          "family": [
+            "confirmatory:11100",
+            "confirmatory:11101",
+            "confirmatory:11209",
+            "confirmatory:100594",
+            "confirmatory:100639"
+          ],
+          "input_sha256": "f4a65d25a084f940680a3325935d460d31b91f220da832c7cefd6f2c8d2b637b",
+          "kind": "retrospective",
+          "method_binding": {
+            "scipy": "1.16.3",
+            "source_sha256": {
+              "lab/archive.py": "07e0a78a75349dba041122143adf1a64ea8982a1119342d45e4adab014e984e4",
+              "lab/statistics.py": "7ad6a15036c33722e2fb03dae3478ceb5bae1f6f5740014898eb700fea27baff"
+            },
+            "version": "aggregate-inference-v1"
+          },
+          "methods": {
+            "differences": "Newcombe independent-Wilson intervals, package minus comparator",
+            "family_intervals": "Bonferroni-adjusted Newcombe intervals; approximate nominal family coverage",
+            "p_values": "Holm adjustment across all other packages versus the declared comparator",
+            "rates": "Pointwise Wilson intervals",
+            "scope": "One experiment only; no adjustment across archive searches or changed comparators"
+          },
+          "question": "Compare all six archived climate packages against source-row A; report the full family of differences and uncertainty without attributing effects to headlines alone.",
+          "test_id": "553082bb3734610024bb0000"
+        }
+      },
+      {
+        "plan_id": "2f5550d3-4b39-4550-9fe0-ceb1708362a4",
+        "revision": 3,
+        "action": "freeze",
+        "at": "2026-11-29T22:08:25.574610+00:00",
+        "payload": {
+          "alpha": 0.01,
+          "archive_fingerprint": "16a29d87b5589aceb1303468de046e5738e9144e2f25b0e45fc967c7d35c432b",
+          "baseline_uid": "confirmatory:11099",
+          "family": [
+            "confirmatory:11100",
+            "confirmatory:11101",
+            "confirmatory:11209",
+            "confirmatory:100594",
+            "confirmatory:100639"
+          ],
+          "input_sha256": "f4a65d25a084f940680a3325935d460d31b91f220da832c7cefd6f2c8d2b637b",
+          "kind": "retrospective",
+          "method_binding": {
+            "scipy": "1.16.3",
+            "source_sha256": {
+              "lab/archive.py": "07e0a78a75349dba041122143adf1a64ea8982a1119342d45e4adab014e984e4",
+              "lab/statistics.py": "7ad6a15036c33722e2fb03dae3478ceb5bae1f6f5740014898eb700fea27baff"
+            },
+            "version": "aggregate-inference-v1"
+          },
+          "methods": {
+            "differences": "Newcombe independent-Wilson intervals, package minus comparator",
+            "family_intervals": "Bonferroni-adjusted Newcombe intervals; approximate nominal family coverage",
+            "p_values": "Holm adjustment across all other packages versus the declared comparator",
+            "rates": "Pointwise Wilson intervals",
+            "scope": "One experiment only; no adjustment across archive searches or changed comparators"
+          },
+          "question": "Compare all six archived climate packages against source-row A; report the full family of differences and uncertainty without attributing effects to headlines alone.",
+          "test_id": "553082bb3734610024bb0000"
+        }
+      }
+    ]
+  },
+  "analysis": {
+    "arms": [
+      {
+        "uid": "confirmatory:11099",
+        "test_id": "553082bb3734610024bb0000",
+        "partition": "confirmatory",
+        "ordinal": 11099,
+        "publisher_index": "15942",
+        "created_at": "2015-04-17 03:50:58.404",
+        "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+        "image_id": "55308319303638001cba0000",
+        "impressions": 2067,
+        "clicks": 3,
+        "editor_selected": "False",
+        "source_fields": {
+          "": "15942",
+          "clickability_test_id": "553082bb3734610024bb0000",
+          "clicks": "3",
+          "created_at": "2015-04-17 03:50:58.404",
+          "excerpt": "Score one for humanity.",
+          "eyecatcher_id": "55308319303638001cba0000",
+          "first_place": "False",
+          "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+          "impressions": "2067",
+          "lede": "<p>Score one for humanity.</p>",
+          "share_text": "",
+          "significance": "0.8",
+          "slug": "heres-some-great-news-about-climate-change-to-combat-all-the-world-is-ending-news-you-always-see-jl2-2b",
+          "square": "",
+          "test_week": "201515",
+          "updated_at": "2016-04-02 16:25:00.294",
+          "winner": "False"
+        },
+        "rate": 0.001451378809869376,
+        "rate_interval": [
+          0.000366678336495205,
+          0.005726437004942953
+        ]
+      },
+      {
+        "uid": "confirmatory:11100",
+        "test_id": "553082bb3734610024bb0000",
+        "partition": "confirmatory",
+        "ordinal": 11100,
+        "publisher_index": "15943",
+        "created_at": "2015-04-17 03:51:27.21",
+        "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+        "image_id": "55308336373461000cc60000",
+        "impressions": 2063,
+        "clicks": 10,
+        "editor_selected": "False",
+        "source_fields": {
+          "": "15943",
+          "clickability_test_id": "553082bb3734610024bb0000",
+          "clicks": "10",
+          "created_at": "2015-04-17 03:51:27.21",
+          "excerpt": "Score one for humanity.",
+          "eyecatcher_id": "55308336373461000cc60000",
+          "first_place": "False",
+          "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+          "impressions": "2063",
+          "lede": "<p>Score one for humanity.</p>",
+          "share_text": "",
+          "significance": "47.3",
+          "slug": "heres-some-great-news-about-climate-change-to-combat-all-the-world-is-ending-news-you-always-see-jl2-2c",
+          "square": "",
+          "test_week": "201515",
+          "updated_at": "2016-04-02 16:25:00.297",
+          "winner": "False"
+        },
+        "rate": 0.004847309743092583,
+        "rate_interval": [
+          0.002193920433741797,
+          0.010675449253039156
+        ]
+      },
+      {
+        "uid": "confirmatory:11101",
+        "test_id": "553082bb3734610024bb0000",
+        "partition": "confirmatory",
+        "ordinal": 11101,
+        "publisher_index": "15944",
+        "created_at": "2015-04-17 03:52:49.004",
+        "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+        "image_id": "55308337373461000cc70000",
+        "impressions": 1970,
+        "clicks": 12,
+        "editor_selected": "False",
+        "source_fields": {
+          "": "15944",
+          "clickability_test_id": "553082bb3734610024bb0000",
+          "clicks": "12",
+          "created_at": "2015-04-17 03:52:49.004",
+          "excerpt": "Score one for humanity.",
+          "eyecatcher_id": "55308337373461000cc70000",
+          "first_place": "False",
+          "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+          "impressions": "1970",
+          "lede": "<p>Score one for humanity.</p>",
+          "share_text": "",
+          "significance": "85.2",
+          "slug": "heres-some-great-news-about-climate-change-to-combat-all-the-world-is-ending-news-you-always-see-jl2-2d",
+          "square": "",
+          "test_week": "201515",
+          "updated_at": "2016-04-02 16:25:00.299",
+          "winner": "False"
+        },
+        "rate": 0.006091370558375634,
+        "rate_interval": [
+          0.002946057379309353,
+          0.012552453070799725
+        ]
+      },
+      {
+        "uid": "confirmatory:11209",
+        "test_id": "553082bb3734610024bb0000",
+        "partition": "confirmatory",
+        "ordinal": 11209,
+        "publisher_index": "16098",
+        "created_at": "2015-04-17 03:53:52.817",
+        "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+        "image_id": "553083c23734610018b50000",
+        "impressions": 2007,
+        "clicks": 13,
+        "editor_selected": "False",
+        "source_fields": {
+          "": "16098",
+          "clickability_test_id": "553082bb3734610024bb0000",
+          "clicks": "13",
+          "created_at": "2015-04-17 03:53:52.817",
+          "excerpt": "Score one for humanity.",
+          "eyecatcher_id": "553083c23734610018b50000",
+          "first_place": "False",
+          "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+          "impressions": "2007",
+          "lede": "<p>Score one for humanity.</p>",
+          "share_text": "",
+          "significance": "98",
+          "slug": "heres-some-great-news-about-climate-change-to-combat-all-the-world-is-ending-news-you-always-see-jl2-2e",
+          "square": "",
+          "test_week": "201515",
+          "updated_at": "2016-04-02 16:25:00.775",
+          "winner": "False"
+        },
+        "rate": 0.0064773293472845045,
+        "rate_interval": [
+          0.003219953553147581,
+          0.012987004647720075
+        ]
+      },
+      {
+        "uid": "confirmatory:100594",
+        "test_id": "553082bb3734610024bb0000",
+        "partition": "confirmatory",
+        "ordinal": 100594,
+        "publisher_index": "143759",
+        "created_at": "2015-04-17 03:49:15.286",
+        "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+        "image_id": "552fc6bc363732001cfe0000",
+        "impressions": 1987,
+        "clicks": 13,
+        "editor_selected": "False",
+        "source_fields": {
+          "": "143759",
+          "clickability_test_id": "553082bb3734610024bb0000",
+          "clicks": "13",
+          "created_at": "2015-04-17 03:49:15.286",
+          "excerpt": "Score one for humanity.",
+          "eyecatcher_id": "552fc6bc363732001cfe0000",
+          "first_place": "True",
+          "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+          "impressions": "1987",
+          "lede": "<p>Score one for humanity.</p>",
+          "share_text": "",
+          "significance": "100",
+          "slug": "heres-some-great-news-about-climate-change-to-combat-all-the-world-is-ending-news-you-always-see-jl2-2a",
+          "square": "",
+          "test_week": "201515",
+          "updated_at": "2016-04-02 16:32:24.907",
+          "winner": "False"
+        },
+        "rate": 0.006542526421741319,
+        "rate_interval": [
+          0.0032523993166392526,
+          0.013117145907845407
+        ]
+      },
+      {
+        "uid": "confirmatory:100639",
+        "test_id": "553082bb3734610024bb0000",
+        "partition": "confirmatory",
+        "ordinal": 100639,
+        "publisher_index": "143823",
+        "created_at": "2015-04-17 03:58:02.667",
+        "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+        "image_id": "553084c1303638000cd70000",
+        "impressions": 2047,
+        "clicks": 5,
+        "editor_selected": "False",
+        "source_fields": {
+          "": "143823",
+          "clickability_test_id": "553082bb3734610024bb0000",
+          "clicks": "5",
+          "created_at": "2015-04-17 03:58:02.667",
+          "excerpt": "Score one for humanity.",
+          "eyecatcher_id": "553084c1303638000cd70000",
+          "first_place": "False",
+          "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+          "impressions": "2047",
+          "lede": "<p>Score one for humanity.</p>",
+          "share_text": "",
+          "significance": "4.7",
+          "slug": "heres-some-great-news-about-climate-change-to-combat-all-the-world-is-ending-news-you-always-see-jl2-2f",
+          "square": "",
+          "test_week": "201515",
+          "updated_at": "2016-04-02 16:32:25.185",
+          "winner": "False"
+        },
+        "rate": 0.002442598925256473,
+        "rate_interval": [
+          0.0008164776339675528,
+          0.007283743407539723
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "uid": "confirmatory:11100",
+        "comparator_uid": "confirmatory:11099",
+        "difference": 0.003395930933223207,
+        "interval": [
+          -0.0016356292023851108,
+          0.009324150334049937
+        ],
+        "family_interval": [
+          -0.0030653419168333897,
+          0.011003874882423128
+        ],
+        "raw_p": 0.05141353291557562,
+        "p_method": "Pooled two-proportion z, two-sided",
+        "holm_p": 0.10282706583115124,
+        "nominal_reject": false
+      },
+      {
+        "uid": "confirmatory:11101",
+        "comparator_uid": "confirmatory:11099",
+        "difference": 0.004639991748506258,
+        "interval": [
+          -0.0006674669245004174,
+          0.011191492519267912
+        ],
+        "family_interval": [
+          -0.0020998453406625064,
+          0.013009653026787294
+        ],
+        "raw_p": 0.015433187273181558,
+        "p_method": "Pooled two-proportion z, two-sided",
+        "holm_p": 0.04875422188299457,
+        "nominal_reject": false
+      },
+      {
+        "uid": "confirmatory:11209",
+        "comparator_uid": "confirmatory:11099",
+        "difference": 0.005025950537415128,
+        "interval": [
+          -0.00034867685762305246,
+          0.01162537836367697
+        ],
+        "family_interval": [
+          -0.001784954226865745,
+          0.013438210881457444
+        ],
+        "raw_p": 0.010340559930574944,
+        "p_method": "Pooled two-proportion z, two-sided",
+        "holm_p": 0.04875422188299457,
+        "nominal_reject": false
+      },
+      {
+        "uid": "confirmatory:100594",
+        "comparator_uid": "confirmatory:11099",
+        "difference": 0.005091147611871943,
+        "interval": [
+          -0.0003033921218767166,
+          0.011754644929647177
+        ],
+        "family_interval": [
+          -0.001739581731785787,
+          0.013585606311205803
+        ],
+        "raw_p": 0.009750844376598913,
+        "p_method": "Pooled two-proportion z, two-sided",
+        "holm_p": 0.04875422188299457,
+        "nominal_reject": false
+      },
+      {
+        "uid": "confirmatory:100639",
+        "comparator_uid": "confirmatory:11099",
+        "difference": 0.000991220115387097,
+        "interval": [
+          -0.003582661499308336,
+          0.005952394877001498
+        ],
+        "family_interval": [
+          -0.005020770817454831,
+          0.00748676913978738
+        ],
+        "raw_p": 0.5053447734929232,
+        "p_method": "Fisher exact, two-sided",
+        "holm_p": 0.5053447734929232,
+        "nominal_reject": false
+      }
+    ],
+    "baseline_uid": "confirmatory:11099",
+    "alpha": 0.01,
+    "family_size": 5,
+    "eligible": true,
+    "blockers": [],
+    "allocation": {
+      "status": "calculated",
+      "statistic": 4.186557944156165,
+      "p_value": 0.5228808851673482,
+      "degrees_of_freedom": 5,
+      "assumption": "Equal allocation to every package and independent allocation units",
+      "threshold": 0.001,
+      "flagged": false,
+      "interpretation": "Diagnostic only; unequal allocations do not prove a randomization fault"
+    },
+    "methods": {
+      "rates": "Pointwise Wilson intervals",
+      "differences": "Newcombe independent-Wilson intervals, package minus comparator",
+      "family_intervals": "Bonferroni-adjusted Newcombe intervals; approximate nominal family coverage",
+      "p_values": "Holm adjustment across all other packages versus the declared comparator",
+      "scope": "One experiment only; no adjustment across archive searches or changed comparators"
+    },
+    "caveat": "Retrospective nominal inference. Stopping rules and independent participant assignments are not available. A frozen retrospective specification is not preregistration.",
+    "experiment": {
+      "id": "553082bb3734610024bb0000",
+      "partition": "confirmatory",
+      "created_date": "2015-04-17",
+      "arm_count": 6,
+      "impressions": 12141,
+      "clicks": 56,
+      "risk": 0,
+      "blockers": "[]",
+      "headline": "Here's some great news about climate change to combat all the 'world is ending' news you always see.",
+      "input_sha256": "f4a65d25a084f940680a3325935d460d31b91f220da832c7cefd6f2c8d2b637b"
+    },
+    "archive_fingerprint": "16a29d87b5589aceb1303468de046e5738e9144e2f25b0e45fc967c7d35c432b",
+    "input_sha256": "f4a65d25a084f940680a3325935d460d31b91f220da832c7cefd6f2c8d2b637b",
+    "method_binding": {
+      "version": "aggregate-inference-v1",
+      "scipy": "1.16.3",
+      "source_sha256": {
+        "lab/statistics.py": "7ad6a15036c33722e2fb03dae3478ceb5bae1f6f5740014898eb700fea27baff",
+        "lab/archive.py": "07e0a78a75349dba041122143adf1a64ea8982a1119342d45e4adab014e984e4"
+      }
+    },
+    "baseline_policy": "Default is first source row, not an inferred control or observed winner"
+  },
+  "analysis_sha256": "a3648c7d46d437c00c784acec4f1c3d32b05f2ebe69bb5f6c037c4dd0eabd3aa"
+}

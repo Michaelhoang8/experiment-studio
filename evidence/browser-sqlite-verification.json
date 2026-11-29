@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "scope": "Exact native download versus read-only SQLite, including every historical payload and timestamp; no application imports.",
+  "download_sha256": "4d585de6242810e501e36864e2653a828390c0fe2dc493c57bda1a0776d242d1",
+  "specification_id": "2f5550d3-4b39-4550-9fe0-ceb1708362a4",
+  "revision": 3,
+  "state": "frozen",
+  "history_actions": [
+    "created",
+    "revise",
+    "freeze"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "reviewer": "independent event_platform agent",
+  "reviewed_at": "2026-11-29T21:57:15.581237+00:00",
+  "scope": [
+    "Read-only lab/plans.py create/idempotency/revision/freeze/export transaction review",
+    "Read-only lab/http.py and inherited HTTP Host/body parsing boundary review",
+    "Targeted archive comparator-default and source-fingerprint binding inspection"
+  ],
+  "finding": {
+    "issue": "Saved baseline_uid could be empty while archive analysis silently selected the first arm",
+    "status": "resolved",
+    "fix": "Saved specification now requires a nonempty UID; archive defaults only when baseline is None"
+  },
+  "remaining_findings": [],
+  "files_sha256": {
+    "lab/plans.py": "02a106fb62f7cdebf90144efdc8bef5e513133fb3922204fe1497da22472925a",
+    "lab/http.py": "6f08ed5636151791fc4b76d180a9d5792a8eaf1927e8e398d2018385011ce9a8",
+    "lab/archive.py": "07e0a78a75349dba041122143adf1a64ea8982a1119342d45e4adab014e984e4"
+  },
+  "execution": "Source inspection only; no independent full-suite execution, browser/device actions, live database mutations or service restarts. Owner-reported regression results are not claimed as reviewer executions. This JSON is the sole reviewer write."
+}

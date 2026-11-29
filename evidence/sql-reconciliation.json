@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "at": "2026-11-29T22:01:36.291059+00:00",
+  "sqlite_version": "3.50.4",
+  "queries": {
+    "conservation.sql": {
+      "sha256_lf": "c7635c37b1263bc41c048b7b50d44ffdd16ae258e60d6c93564d69601297e362",
+      "rows": []
+    },
+    "package_components.sql": {
+      "sha256_lf": "ce272223035efb6a940acf586c6ee8fab800625e21680cdcd877fadc79d80446",
+      "rows": [
+        {
+          "package_composition": "multiple headlines, same image ID",
+          "experiments": 15703
+        },
+        {
+          "package_composition": "same headline, multiple image IDs",
+          "experiments": 9382
+        },
+        {
+          "package_composition": "same headline and image ID",
+          "experiments": 5286
+        },
+        {
+          "package_composition": "headlines and image IDs both vary",
+          "experiments": 2073
+        },
+        {
+          "package_composition": "missing image identity",
+          "experiments": 43
+        }
+      ]
+    }
+  },
+  "foreign_key_errors": [],
+  "ordinal_gaps": [],
+  "actual_search_plan": [
+    {
+      "id": 5,
+      "parent": 0,
+      "notused": 92,
+      "detail": "SEARCH archive_tests USING INDEX sqlite_autoindex_archive_tests_1 (id=?)"
+    },
+    {
+      "id": 9,
+      "parent": 0,
+      "notused": 0,
+      "detail": "LIST SUBQUERY 1"
+    },
+    {
+      "id": 12,
+      "parent": 9,
+      "notused": 216,
+      "detail": "SCAN archive_arms"
+    },
+    {
+      "id": 21,
+      "parent": 9,
+      "notused": 0,
+      "detail": "CREATE BLOOM FILTER"
+    },
+    {
+      "id": 43,
+      "parent": 0,
+      "notused": 0,
+      "detail": "USE TEMP B-TREE FOR ORDER BY"
+    }
+  ],
+  "scope": "Retained real SQL queries on all source projections; EXPLAIN records access strategy, not a speedup or scale claim."
+}
