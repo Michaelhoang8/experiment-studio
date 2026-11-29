@@ -1,5 +1,5 @@
 {
-  "status": "Local qualification and actual CUA workflows passed; hosted CI pending publication",
+  "status": "Local qualification, actual CUA workflows and all five hosted CI jobs passed",
   "at": "2026-11-29",
   "environment": {
     "os": "Windows-11-10.0.26200-SP0",
@@ -44,9 +44,10 @@
     }
   },
   "hosted_ci": {
-    "status": "authored, not yet executed for this rebuild",
-    "workflow": ".github/workflows/test.yml",
-    "browser": "Playwright 1.58.0 / Chromium / Ubuntu 24.04; actual recording and downloads planned in CI"
+    "run": "46316852126",
+    "commit": "02790a5524210e0456a44a5f959cae0d8bf06e8d",
+    "url": "https://github.com/Michaelhoang8/experiment-studio/actions/runs/46316852126",
+    "evidence": "evidence/ci/run.json"
   },
   "local_browser": {
     "status": "passed",

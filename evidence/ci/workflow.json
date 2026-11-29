@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "failure": null,
+  "checks": [
+    "real archive and locally bundled fonts loaded",
+    "actual climate experiment: six source packages and measured rate",
+    "actual download has exact source-bound API parity",
+    "contrasts and accessible human-unit bounds match actual result",
+    "unsaved options cannot silently freeze the preceding version",
+    "revision history and immutable source/method-bound export",
+    "frozen specification survives real browser reload",
+    "publisher-warning records retain source counts but withhold outcome comparisons",
+    "390px page and drawer have no horizontal overflow",
+    "controlled untrusted headline renders as literal text",
+    "original aggregate calculator remains available with dark typography"
+  ],
+  "page_errors": [],
+  "actual_source_experiment": "553082bb3734610024bb0000",
+  "controlled_fixture": "One intercepted response with an HTML-looking headline; no source/database modification",
+  "recording": "Actual automated Chromium workflow; no narrated audio"
+}

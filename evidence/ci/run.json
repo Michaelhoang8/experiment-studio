@@ -1,0 +1,56 @@
+{
+  "conclusion": "success",
+  "headSha": "02790a5524210e0456a44a5f959cae0d8bf06e8d",
+  "jobs": [
+    {
+      "name": "source-and-numerics",
+      "conclusion": "success",
+      "url": "https://github.com/Michaelhoang8/experiment-studio/actions/runs/46316852126/job/141515592563",
+      "startedAt": "2026-11-29T22:16:25Z",
+      "completedAt": "2026-11-29T22:17:32Z"
+    },
+    {
+      "name": "ubuntu-24.04 / Python 3.13",
+      "conclusion": "success",
+      "url": "https://github.com/Michaelhoang8/experiment-studio/actions/runs/46316852126/job/141515592774",
+      "startedAt": "2026-11-29T22:16:25Z",
+      "completedAt": "2026-11-29T22:16:43Z"
+    },
+    {
+      "name": "windows-latest / Python 3.13",
+      "conclusion": "success",
+      "url": "https://github.com/Michaelhoang8/experiment-studio/actions/runs/46316852126/job/141515592843",
+      "startedAt": "2026-11-29T22:16:25Z",
+      "completedAt": "2026-11-29T22:17:15Z"
+    },
+    {
+      "name": "browser",
+      "conclusion": "success",
+      "url": "https://github.com/Michaelhoang8/experiment-studio/actions/runs/46316852126/job/141515592889",
+      "startedAt": "2026-11-29T22:16:26Z",
+      "completedAt": "2026-11-29T22:17:48Z"
+    },
+    {
+      "name": "ubuntu-24.04 / Python 3.11",
+      "conclusion": "success",
+      "url": "https://github.com/Michaelhoang8/experiment-studio/actions/runs/46316852126/job/141515592891",
+      "startedAt": "2026-11-29T22:16:26Z",
+      "completedAt": "2026-11-29T22:16:52Z"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/Michaelhoang8/experiment-studio/actions/runs/46316852126",
+  "recording": {
+    "file": "evidence/ci/browser-run.webm",
+    "sha256": "2453f1502fbe4c4c070ba76c4a18b5b5060d28bcf433ccd3ed5278a3cd9bb190",
+    "bytes": 404296,
+    "description": "Actual rapid automated Chromium CI workflow with documented controlled untrusted-text fixture. No narrated audio; not a recording of human development work.",
+    "duration_seconds": 4.08,
+    "width": 800,
+    "height": 554,
+    "mp4": "evidence/ci/browser-run.mp4",
+    "mp4_sha256": "819c5ccd4963a7191dc28e0a36ae495a5de6218cc650c32c9c755bca432417e3",
+    "conversion": "ffmpeg -i browser-run.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart -an browser-run.mp4",
+    "frame_review": "Decoded frame at 2 seconds visually inspected; original WebM retained unchanged."
+  }
+}

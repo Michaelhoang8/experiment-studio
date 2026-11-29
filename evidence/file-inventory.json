@@ -201,6 +201,26 @@
       "bytes": 419,
       "hash_mode": "UTF-8 text with LF line endings"
     },
+    "evidence/ci/browser-run.mp4": {
+      "sha256": "819c5ccd4963a7191dc28e0a36ae495a5de6218cc650c32c9c755bca432417e3",
+      "bytes": 344933,
+      "hash_mode": "exact bytes"
+    },
+    "evidence/ci/browser-run.webm": {
+      "sha256": "2453f1502fbe4c4c070ba76c4a18b5b5060d28bcf433ccd3ed5278a3cd9bb190",
+      "bytes": 404296,
+      "hash_mode": "exact bytes"
+    },
+    "evidence/ci/run.json": {
+      "sha256": "98bb7f743bfd8da1258bf7042001982e9a2033bcda790b2ed62fc092c7436132",
+      "bytes": 2377,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
+    "evidence/ci/workflow.json": {
+      "sha256": "6e9f4994b342c9125e1f7c22a34b5b9aed95564ce05c93f31d373f9000c8e27c",
+      "bytes": 1051,
+      "hash_mode": "UTF-8 text with LF line endings"
+    },
     "evidence/independent-reconciliation.json": {
       "sha256": "babb61441fe8be5d9cc5a01f4424ee00cb9e3e4b4b7123ede1af9dd5e043a4e1",
       "bytes": 1755,
@@ -237,8 +257,8 @@
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "evidence/validation.json": {
-      "sha256": "87c025a7a496c4a20021423188234245403ef64e69e49b35910d9238cfc35a3b",
-      "bytes": 2894,
+      "sha256": "d512f8495d80966c4f85ee87e6527d9efdf82a701e6124ff0c716a8f3120890a",
+      "bytes": 2887,
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "examples/request.json": {
