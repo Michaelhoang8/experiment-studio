@@ -100,3 +100,5 @@ Data: Matias, Munger, Aubin Le Quéré and Ebersole’s [Upworthy Research Archi
 [Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Interview explanation](docs/INTERVIEW.md) · [Historical aggregate lab](docs/LEGACY.md)
 
 The repository preserves its genuine history from the original [Portfolio Lab](https://github.com/Michaelhoang8/portfolio-lab) extraction at `ce14f2cf297c6dfbd5895b9138626b7e69530ec0`. No history is backdated.
+
+All [five hosted jobs passed](https://github.com/Michaelhoang8/experiment-studio/actions/runs/46316852126) for implementation commit `02790a5`, including Windows/Linux core checks, full-source numerical reproduction and actual Chromium workflows. [Retained run evidence](evidence/ci/run.json) · [browser checks](evidence/ci/workflow.json) · [actual automated recording, MP4, 4.08 seconds](evidence/ci/browser-run.mp4). This rapid CI recording includes the documented controlled text-injection fixture; it is not a human work log.
