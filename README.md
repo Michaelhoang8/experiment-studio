@@ -93,11 +93,9 @@ The two actual downloaded analyses are retained in [browser analysis](evidence/b
 
 ## Role and source provenance
 
-The rebuild maps to the experimentation, SQL/Python, reproducibility and communication duties in **EQ Bank’s Data Scientist, Growth (12-month contract)** posting in Toronto. The role asks for **6+ years**, so it is a technical stretch reference, not an eligibility claim. [The verified primary posting record](docs/job-source.json) distinguishes the official API creation timestamp from an editorial posting date. No employer data, affiliation or contact is involved.
-
 Data: Matias, Munger, Aubin Le Quéré and Ebersole’s [Upworthy Research Archive](https://upworthy.natematias.com/), published through [OSF](https://osf.io/jd64p/) under **CC BY 4.0**. The committed files are lossless wrappers of official version-1 CSVs from May 2021, **not a corrected archive**. [Source hashes](archive/source/sources.json), [the derived warning policy](archive/source/randomization-notice.json), [attribution](archive/ATTRIBUTION.md) and [full provenance](docs/PROVENANCE.md) are retained. Original application code is MIT; source-derived data and font licenses remain separate.
 
-[Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Interview explanation](docs/INTERVIEW.md) · [Historical aggregate lab](docs/LEGACY.md)
+[Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Historical aggregate lab](docs/LEGACY.md)
 
 The repository preserves its genuine history from the original [Portfolio Lab](https://github.com/Michaelhoang8/portfolio-lab) extraction at `ce14f2cf297c6dfbd5895b9138626b7e69530ec0`. No history is backdated.
 

@@ -71,11 +71,6 @@
       "bytes": 4263,
       "hash_mode": "UTF-8 text with LF line endings"
     },
-    "docs/INTERVIEW.md": {
-      "sha256": "85334f5c9e0f53355157033e6fcfd5250816979ab835724a6813c76104f19255",
-      "bytes": 3658,
-      "hash_mode": "UTF-8 text with LF line endings"
-    },
     "docs/LEGACY.md": {
       "sha256": "233ac262aed6a982093cc522e685fe204d0a276b37a9f98aff123e67fd38c4e0",
       "bytes": 2743,
@@ -105,11 +100,6 @@
       "sha256": "ffa20fe5031e2a522432a73a7825c5d8d3e66a5c7aa16ee810896dc0e0568db2",
       "bytes": 66763,
       "hash_mode": "exact bytes"
-    },
-    "docs/job-source.json": {
-      "sha256": "14266636893d02aa3fb2517812081575f29c23b74cb1f5fde792d05b2f77a032",
-      "bytes": 1819,
-      "hash_mode": "UTF-8 text with LF line endings"
     },
     "docs/screenshots/archive-quality.jpg": {
       "sha256": "b75ccc3a8316a86f062dbe37dc8e256154f1559d5fb5e016b9d5beb00eff5eb5",
