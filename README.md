@@ -91,7 +91,7 @@ These are screenshots of the running application, not generated mockups. [Captur
 
 The two actual downloaded analyses are retained in [browser analysis](evidence/browser-analysis.json) and [frozen analysis](evidence/browser-frozen-analysis.json). [Independent source/numerical verification](evidence/browser-export-verification.json) reconciles those exact bytes to publisher rows; [independent SQLite verification](evidence/browser-sqlite-verification.json) matches the complete saved specification and every historical payload/timestamp.
 
-## Role and source provenance
+## Data source
 
 Data: Matias, Munger, Aubin Le Quéré and Ebersole’s [Upworthy Research Archive](https://upworthy.natematias.com/), published through [OSF](https://osf.io/jd64p/) under **CC BY 4.0**. The committed files are lossless wrappers of official version-1 CSVs from May 2021, **not a corrected archive**. [Source hashes](archive/source/sources.json), [the derived warning policy](archive/source/randomization-notice.json), [attribution](archive/ATTRIBUTION.md) and [full provenance](docs/PROVENANCE.md) are retained. Original application code is MIT; source-derived data and font licenses remain separate.
 
