@@ -1,5 +1,32 @@
 # Experiment Studio
 
+Two tools for telling a real change from ordinary luck. One reads 32,487 headline tests from a news site. The other watches a production line and decides when to stop it.
+
+## Stop the line?
+
+<p align="center"><img src="docs/screenshots/linewatch.webp" alt="Three alarm rules on the same chip factory data: one stops the line 15 times, the others once" width="100%"></p>
+
+A factory measures what it makes and plots it on a **control chart**. When a point falls outside the limits, someone stops the line. Set the limits wrong and the factory keeps stopping for nothing.
+
+**Download the repo and open [`linewatch/index.html`](linewatch/index.html) in a browser.** Nothing to install. It uses 450 real line-width measurements from a chip factory, published by the U.S. National Institute of Standards and Technology (NIST).
+
+- **15 stops or 1.** On 30 boxes of wafers, the textbook limits raise 15 alarms. They assume all boxes are alike, but 54% of the variation is between boxes. Limits set from box-to-box differences raise one.
+- **A fault no alarm would catch.** The top of a wafer prints wider than the middle on 89 of 90 wafers. It never changes, so no chart flags it, but it can be fixed.
+- **Fast or calm, not both.** A slider shows how long four rules take to notice a real shift, and how often each cries wolf.
+- **Check the ruler.** Five probes measured the same wafers. Probe 2362 read low in all 10 comparisons.
+
+<details>
+<summary>How it is checked, and its limits</summary>
+
+- The split of variation matches the figures NIST publishes for this data (0.2645, 0.0500 and 0.1755).
+- Waiting times match published tables: 370 and 43.9 points for three-sigma limits, about 92 for the Western Electric rules, about 500 for the running average (EWMA).
+- `python -m linewatch.build` recomputes everything. `python -m unittest tests.test_linewatch` runs the tests.
+- Limits come from the same 30 boxes they judge, as in a first study of any line. Nobody recorded which boxes were truly faulty, so the alarms on real data cannot be scored as right or wrong. Waiting times assume bell-shaped, unrelated points.
+- The files carry NIST's public-domain notice. NIST does not endorse this project.
+</details>
+
+## Headline tests
+
 A retrospective experiment-analysis workbench built with **Python, SQL/SQLite, SciPy and JavaScript**. It uses the complete, real **Upworthy Research Archive**: 32,487 experiments, 150,817 headline-and-image packages, 538,272,878 impressions and 8,182,674 clicks.
 
 ![Actual package-rate workflow](docs/screenshots/packages.jpg)

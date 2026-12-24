@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stop the line?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc21a'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23191300'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Anybody;src:url(data:font/woff2;base64,@@FONT@@) format("woff2");font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:400 700}
+:root{--lamp:#ffc21a;--ink:#191300;--soft:#5f4a05;--deep:#e6a500;--stop:#c4161c;--paper:#ffd65c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lamp);color:var(--ink);font:400 18px/1.5 Text,"Segoe UI",sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{padding:0 max(24px,calc((100vw - 1320px)/2))}
+header.wrap{padding-top:40px;display:grid;grid-template-columns:1.25fr 1fr;gap:20px 60px;align-items:end}
+h1{font:800 clamp(56px,9.4vw,150px)/.82 Anybody,sans-serif;font-stretch:70%;letter-spacing:-.03em;margin:0}
+header p{margin:0;max-width:46ch}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border:2.5px solid var(--ink)}
+.rules button{background:none;border:0;border-right:2.5px solid var(--ink);padding:14px 18px 12px;text-align:left;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center;line-height:1.3}
+.rules button:last-child{border:0}
+.rules b{font-weight:650;font-size:20px}.rules span{grid-column:1;color:var(--soft);font-size:16px}
+.rules em{font:800 54px/1 Anybody,sans-serif;font-stretch:80%;font-style:normal;grid-row:1/3;grid-column:2}
+.rules button[aria-pressed=true]{background:var(--ink);color:var(--lamp)}.rules button[aria-pressed=true] span{color:#f0cf74}
+#chart{width:100%;height:auto;display:block;margin-top:6px}
+#chart text{font-size:15px;fill:var(--soft)}
+#chart .hit{cursor:pointer}
+.look{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding-top:6px;padding-bottom:54px;min-height:170px}
+.look p{margin:0;max-width:58ch;font-size:20px;line-height:1.4}
+#wafers{display:flex;gap:14px}
+#wafers svg{width:128px;height:128px}
+#wafers text{font-size:15px;font-weight:650;text-anchor:middle}
+.night{background:var(--ink);color:#fff3cf;padding-top:80px;padding-bottom:90px}
+.night p{color:#ecd9a0;max-width:62ch;margin:0 0 14px}
+h2{font:760 clamp(34px,4vw,56px)/.95 Anybody,sans-serif;font-stretch:78%;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.two+.two{margin-top:110px}
+.night svg{width:100%;height:auto;overflow:visible}.night svg text{fill:#ecd9a0;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--lamp);height:30px}
+.wait{display:grid;gap:14px;margin-top:14px}
+.wait div{display:grid;grid-template-columns:172px 1fr;gap:16px;align-items:center}
+.wait i{display:block;height:30px;background:var(--lamp);min-width:3px}
+.wait .bar{display:flex;align-items:center;gap:12px;font-weight:650}
+.note{font-size:16px!important}
+a{color:var(--lamp)}
+@media(max-width:900px){header.wrap{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.rules button{border-right:0;border-bottom:2.5px solid var(--ink)}.look{grid-template-columns:1fr;gap:18px}
+ #wafers{gap:8px}#wafers svg{width:28vw;max-width:128px;height:auto}.two{grid-template-columns:1fr;gap:26px}.two+.two{margin-top:70px}.wait div{grid-template-columns:1fr;gap:4px}.night svg text{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<header class="wrap"><h1>Stop the line?</h1><p>Each dot is a box of silicon wafers from a real chip factory, in the order they were made. The height is the average width of a line printed on them. A control chart decides which dots mean trouble. Pick a rule and see how often it stops the factory.</p></header>
+<div class="wrap"><div class="rules" id="rules" role="group" aria-label="Rule"></div>
+<svg id="chart" viewBox="0 0 1320 430" role="img" aria-label="Average line width of 30 boxes of wafers, with limits"></svg>
+<div class="look"><p id="say" role="status"></p><div id="wafers"></div></div></div>
+<section class="night wrap">
+  <div class="two"><div><h2 id="splith"></h2><p id="split1"></p><p id="split2"></p></div><svg id="map" viewBox="0 0 640 400" role="img" aria-label="Average line width at five places on a wafer"></svg></div>
+  <div class="two"><div><h2>A quick alarm is also a jumpy one</h2><p>Say the machine really does drift. How many boxes go by before each rule notices? Slide to zero to see how long each one lasts before it cries wolf.</p>
+    <label for="shift" id="shiftl"></label><input id="shift" type="range" min="0" max="12" step="1" value="4"></div><div class="wait" id="wait"></div></div>
+  <div class="two"><div><h2 id="rulerh"></h2><p id="ruler1"></p><p id="ruler2"></p></div><svg id="ruler" viewBox="0 0 640 360" role="img" aria-label="How far each of five probes reads from the group"></svg></div>
+  <p class="note" style="margin-top:90px">Data: line widths from Sematech and probe readings by Carroll Croarkin, published by the U.S. National Institute of Standards and Technology in its statistics handbook. The line-width file gives no unit. NIST does not endorse this page.</p>
+</section>
+</main>
+<script>
+const D=@@DATA@@;
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e};
+const RULES={textbook:['Textbook limits','Set by the spread inside a box'],individuals:['Box-to-box limits','Set by how boxes normally differ'],ewma:['Running average','Watches for slow drift']};
+let rule='textbook',box=0;
+const small=()=>innerWidth<=900,wide=()=>small()?560:1320,X=i=>58+i*((wide()-84)/29),lo=.7,hi=5.3,Y=v=>392-(v-lo)/(hi-lo)*372;
+const all=D.x.map(c=>c.flat());
+function chart(){const s=$('chart'),c=D.charts[rule];s.replaceChildren();const w=wide(),k=small()?.62:1;s.setAttribute('viewBox',`0 0 ${w} 430`);
+  for(let v=1;v<=5;v++){el(s,'path',{d:`M44 ${Y(v)}H${w-20}`,stroke:'#19130022'});el(s,'text',{x:34,y:Y(v)+5,'text-anchor':'end'},v)}
+  if(rule=='ewma'){const up=c.half.map((h,i)=>`${X(i)} ${Y(c.centre+h)}`),dn=c.half.map((h,i)=>`${X(i)} ${Y(c.centre-h)}`).reverse();el(s,'path',{d:`M${up.join('L')}L${dn.join('L')}Z`,fill:'#ffe48f'})}
+  else el(s,'rect',{x:44,y:Y(c.high),width:w-64,height:Y(c.low)-Y(c.high),fill:'#ffe48f'});
+  el(s,'path',{d:`M44 ${Y(c.centre)}H${w-20}`,stroke:'#5f4a05','stroke-dasharray':'2 6','stroke-width':2});
+  all.forEach((r,i)=>r.forEach(v=>el(s,'path',{d:`M${X(i)-6*k} ${Y(v)}h${12*k}`,stroke:'#191300','stroke-opacity':.24,'stroke-width':2})));
+  const line=rule=='ewma'?c.path:D.means;el(s,'path',{d:'M'+line.map((v,i)=>`${X(i)} ${Y(v)}`).join('L'),fill:'none',stroke:'#191300','stroke-width':2.5});
+  line.forEach((v,i)=>{const bad=c.stops.includes(i);if(bad)el(s,'path',{d:`M${X(i)} 14V392`,stroke:'#c4161c','stroke-width':2.5});
+    el(s,'circle',{cx:X(i),cy:Y(v),r:(bad?11:7)*k,fill:bad?'#c4161c':'#191300',stroke:i==box?'#fff':'none','stroke-width':3});
+    if(bad)el(s,'path',{d:`M${X(i)-4*k} ${Y(v)-4*k}l${8*k} ${8*k}m0 ${-8*k}l${-8*k} ${8*k}`,stroke:'#fff','stroke-width':2.4})});
+  (small()?[0,9,19,29]:[0,4,9,14,19,24,29]).forEach(i=>el(s,'text',{x:X(i),y:420,'text-anchor':'middle'},i?i+1:'Box 1'));
+  D.means.forEach((_,i)=>{const h=el(s,'rect',{x:X(i)-20*k,y:10,width:41*k,height:384,fill:'transparent',class:'hit'});h.onpointerenter=h.onclick=()=>{if(box!==i){box=i;chart();wafers()}}})}
+const mix=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*f));
+const hue=v=>{const f=Math.max(0,Math.min(1,(v-1)/3.2));return `rgb(${f<.5?mix([92,52,6],[232,140,10],f*2):mix([232,140,10],[255,246,205],f*2-1)})`},on=v=>v>2?'#191300':'#fff';
+const SPOT=[[64,22],[22,63],[64,63],[106,63],[64,104]];
+function wafers(){const w=$('wafers');w.replaceChildren();D.x[box].forEach((r,k)=>{const s=el(w,'svg',{viewBox:'0 0 128 128',role:'img','aria-label':`Box ${box+1}, wafer ${k+1}: ${r.map(v=>v.toFixed(2)).join(', ')}`});
+  el(s,'path',{d:'M52 124A61 61 0 1 1 76 124Z',fill:'#191300'});r.forEach((v,i)=>{const [x,y]=SPOT[i];el(s,'circle',{cx:x,cy:y,r:16,fill:hue(v)});el(s,'text',{x,y:y+5,fill:on(v)},v.toFixed(1))})});
+  const n=D.charts[rule].stops.length,c=D.charts[rule],here=c.stops.includes(box);
+  const head={textbook:`This rule stops the line ${n} times in 30 boxes. It expects every box to be alike, and in this factory they never are.`,individuals:`This rule stops the line once, at box ${c.stops[0]+1}. Its lines printed far wider than any other box.`,ewma:`This rule stops the line once, at box ${c.stops[0]+1}, when several wide boxes in a row finally add up.`}[rule];
+  $('say').textContent=`${head} Box ${box+1} averages ${D.means[box].toFixed(2)}${here?', a stop':''}. Its three wafers are shown here.`}
+Object.entries(RULES).forEach(([k,[a,b]])=>{const x=document.createElement('button');x.innerHTML=`<b>${a}</b><span>${b}</span><em>${D.charts[k].stops.length}</em>`;x.setAttribute('aria-pressed',k==rule);
+  x.onclick=()=>{rule=k;[...$('rules').children].forEach(o=>o.setAttribute('aria-pressed',o==x));if(k!='textbook')box=D.charts[k].stops[0];chart();wafers()};$('rules').append(x)});
+{const v=D.split,t=v.cassette+v.wafer+v.site,pc=x=>Math.round(x/t*100);
+ $('splith').textContent=`The top of a wafer prints ${(D.sites[0]-D.sites[2]).toFixed(1)} wider than the middle`;
+ $('split1').textContent=`Of all the variation in line width, ${pc(v.cassette)}% is from one box to the next, ${pc(v.wafer)}% from wafer to wafer, and ${pc(v.site)}% from place to place on a wafer.`;
+ $('split2').textContent=`Most of that last part is not luck. The top beats the middle on ${D.top_wider} of 90 wafers, and that fixed pattern explains ${Math.round(D.site_explained*100)}% of it. No alarm would find this, because it never changes. It is a machine to adjust.`;
+ const s=$('map');el(s,'path',{d:'M286 386A190 190 0 1 1 354 386Z',fill:'#3a2e08'});[[320,72],[178,200],[320,200],[462,200],[320,328]].forEach(([x,y],i)=>{el(s,'circle',{cx:x,cy:y,r:34+(D.sites[i]-2)*26,fill:hue(D.sites[i])});el(s,'text',{x,y:y+8,'text-anchor':'middle',style:`fill:${on(D.sites[i])};font-size:24px;font-weight:650`},D.sites[i].toFixed(2))});
+ [['Top',320,-6],['Left',60,206],['Right',560,206]].forEach(([n,x,y])=>el(s,'text',{x,y:y<0?12:y},n))}
+function waits(){const i=+$('shift').value,sh=D.shifts[i];$('shiftl').textContent=sh?`The line has shifted by ${(sh*D.spread).toFixed(2)}, or ${sh} times its normal spread`:'Nothing has changed at all';
+  const w=$('wait');w.replaceChildren();[['textbook','Textbook limits'],['individuals','Box-to-box limits'],['rules','Same, with run rules'],['ewma','Running average']].forEach(([k,n])=>{const v=D.waits[k][i],d=document.createElement('div');
+    d.innerHTML=`<span>${n}</span><span class="bar"><i style="width:${Math.log10(v+.6)/Math.log10(501)*72}%"></i>${v<10?v.toFixed(1):Math.round(v)} boxes</span>`;w.append(d)});
+  const p=document.createElement('p');p.className='note';p.textContent=sh?'Average number of boxes before the first alarm. Bars are on a log scale.':'Average number of boxes between false alarms. Bars are on a log scale.';w.append(p)}
+$('shift').oninput=waits;
+{const b=D.probes.reduce((a,c)=>Math.abs(c.bias)>Math.abs(a.bias)?c:a),s=$('ruler');$('rulerh').textContent=`Check the ruler too: probe ${b.probe} reads low`;
+ $('ruler1').textContent=`Five probes measured the same five wafers, in two rounds a month apart. Probe ${b.probe} read below the group on all ${b.gaps.length} comparisons, by ${Math.abs(b.bias).toFixed(3)} ohm·cm on average.`;
+ $('ruler2').textContent='The gap is small, about 4 parts in 10,000. But a chart fed by two different probes would show a step that never happened on the line.';
+ const x=v=>360+v*3400;for(const v of[-.06,-.03,0,.03,.06]){el(s,'path',{d:`M${x(v)} 10V310`,stroke:v?'#fff3cf22':'#fff3cf99'});el(s,'text',{x:x(v),y:338,'text-anchor':'middle'},v?`${v>0?'+':'−'}${Math.abs(v)}`:'Group average')}
+ D.probes.forEach((p,i)=>{const y=42+i*58,c=p==b?'#ff8a5c':'#ffc21a';el(s,'text',{x:0,y:y+6,style:'fill:#fff3cf'},`Probe ${p.probe}`);p.gaps.forEach(g=>el(s,'circle',{cx:x(g),cy:y,r:6,fill:c,'fill-opacity':.45}));el(s,'path',{d:`M${x(p.bias)} ${y-17}V${y+17}`,stroke:c,'stroke-width':5})})}
+chart();wafers();waits();let was=small();addEventListener('resize',()=>{if(small()!=was){was=small();chart()}});
+</script>
+</body>
+</html>

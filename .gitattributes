@@ -7,3 +7,7 @@
 *.ttf binary
 web/fonts/*-OFL.txt -text -whitespace
 archive/LICENSE-CC-BY-4.0.txt -text -whitespace
+*.webp binary
+*.woff2 binary
+linewatch/source/*.DAT -text
+linewatch/page/*-OFL.txt -text -whitespace
