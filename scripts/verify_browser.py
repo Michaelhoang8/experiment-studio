@@ -1,4 +1,4 @@
-"""Actual Chromium CI workflow; local UI inspection uses CUA separately."""
+"""Actual Chromium CI workflow; local UI inspection uses a browser separately."""
 
 import asyncio
 import json

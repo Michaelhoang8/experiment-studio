@@ -9,7 +9,7 @@
 | `sql-reconciliation.json` | Actual conservation/component-composition SQL, foreign keys, ordinal continuity and an observed search plan |
 | `oracle-mutations.json` | Independent oracle rejects missing cases, altered probabilities and changed implementation bindings in actual subprocess runs |
 | `process-recovery.json` | Actual owned child deaths before commit and after commit-before-ack, on labeled controlled fixtures |
-| `browser-review.json` | Parent CUA: nine actual captures, native downloads, save/revise/freeze/reload, desktop/mobile and legacy workflows |
+| `browser-review.json` | Browser: nine actual captures, native downloads, save/revise/freeze/reload, desktop/mobile and legacy workflows |
 | `browser-export-verification.json` | Actual download bytes versus publisher rows and independent statistical paths |
 | `browser-sqlite-verification.json` | Root read-only exact SQLite match for saved specification and all historical payloads/timestamps |
 | `validation.json` | Commands, environments, test counts and hosted/browser execution status |

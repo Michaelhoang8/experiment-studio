@@ -1,7 +1,7 @@
 {
-  "capture_method": "Actual running app through parent CUA; no image generation",
+  "capture_method": "Actual running app in a local browser; no image generation",
   "review_record": "evidence/browser-review.json",
-  "review_sha256_lf": "b9e362d0b44b6fa7af61e60c2abe888992f5492818830e25ef145382597e0e54",
+  "review_sha256_lf": "53f85ad91f21aadd4cb54bfbd392f96d067bb0710bf77d42a3c0fc1a52a32e0c",
   "screenshots": [
     {
       "file": "docs/screenshots/packages.jpg",

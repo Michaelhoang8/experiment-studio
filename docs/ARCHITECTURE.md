@@ -31,4 +31,4 @@ There is no distributed consensus, authenticated multi-user workflow, remote dat
 
 Source/user text is rendered through text nodes, not HTML insertion. List, detail and saved-plan requests have revision fences. A delayed response cannot replace a more recent experiment or comparator choice. Starting a new detail request immediately removes the export URL. Saving a plan is attached to the originating selection only. Unsaved form edits block freezing rather than silently exporting old settings.
 
-Seven host-side tests execute the actual handlers with controlled delayed responses; they are not layout tests. Actual browser workflows are separately recorded through CUA and the hosted Chromium suite, with their execution status recorded in evidence.
+Seven host-side tests execute the actual handlers with controlled delayed responses; they are not layout tests. Actual browser workflows are separately recorded in a local browser and the hosted Chromium suite, with their execution status recorded in evidence.

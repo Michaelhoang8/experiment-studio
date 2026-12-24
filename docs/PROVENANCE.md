@@ -27,7 +27,7 @@ The independent oracle finds 712 multi-date experiments and four crossing a warn
 
 `requirements.txt` pins NumPy 2.3.5 and SciPy 1.16.3. The core numerical implementation records its version, loaded SciPy version and normalized-LF source hashes in analysis JSON. Source and implementation bindings are checked again when freezing/exporting a specification. Hosted CI recomputes cases on Linux; its numerical oracle uses explicit small floating-point tolerances while requiring exact row identities, counts, case selection and quality labels.
 
-Local execution includes the actual HTTP tests, a separate all-source numerical oracle and two child-process termination drills. Node deferred-response tests execute actual UI handler functions with host doubles; they are not represented as browser runs. Parent CUA screenshots and downloaded JSON come from the actual running app. Hosted Chromium recording status and exact run/source provenance are recorded separately after execution.
+Local execution includes the actual HTTP tests, a separate all-source numerical oracle and two child-process termination drills. Node deferred-response tests execute actual UI handler functions with host doubles; they are not represented as browser runs. Browser screenshots and downloaded JSON come from the actual running app. Hosted Chromium recording status and exact run/source provenance are recorded separately after execution.
 
 The original pre-rebuild screenshot `docs/app.png` is historical and is referenced only by the retained legacy description. Current screenshots are under `docs/screenshots/`. No AI-generated screenshot or simulated activity log is used.
 

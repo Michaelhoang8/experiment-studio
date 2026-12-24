@@ -67,8 +67,8 @@
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "docs/ARCHITECTURE.md": {
-      "sha256": "dee7c725000f783d88bebe91761a83fbc67dfa26fb40b39b83e58373d480f18f",
-      "bytes": 4263,
+      "sha256": "32f9523789898a00195ec433fbe7bb2fd525ae1448379b86738df11d4115e77b",
+      "bytes": 4270,
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "docs/LEGACY.md": {
@@ -82,13 +82,13 @@
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "docs/PROVENANCE.md": {
-      "sha256": "98262c874ff3cf67714215e95b3a5c68a634eb945f070135f978519f24502e39",
-      "bytes": 5021,
+      "sha256": "b2922b1162beab837c79c3254a9fb78c7fe55e5c2ad0d03b582cb50c1a5cd465",
+      "bytes": 5018,
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "docs/RUNBOOK.md": {
-      "sha256": "b51305de278d147b0738293b18d23cd652ebdf77b0321404f3b3f258f38ca20f",
-      "bytes": 4102,
+      "sha256": "fec4507d40063f7547753a8b3b4bf0bb4cf4b52eedd3b989d28ed9147397e4d6",
+      "bytes": 4109,
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "docs/THREAT_MODEL.md": {
@@ -122,7 +122,7 @@
       "hash_mode": "exact bytes"
     },
     "docs/screenshots/manifest.json": {
-      "sha256": "da59a330420ab9cfb038acfa98a60134bfaa5e27178aabae19a7eaf1cc882f48",
+      "sha256": "a6e6a7cddfc2558cfd30b982d3afebca08224222bd5986c81f4dfea1237c1d22",
       "bytes": 5214,
       "hash_mode": "UTF-8 text with LF line endings"
     },
@@ -152,8 +152,8 @@
       "hash_mode": "exact bytes"
     },
     "evidence/README.md": {
-      "sha256": "f55ca97819a5bf8430d989ac77ffae61c044ab107200bc084e59f3cdf8e42cd7",
-      "bytes": 1758,
+      "sha256": "f41203ca0299e2e639cd276c3e52ce157c17005ca67cd31f476a5c47cbcc1e80",
+      "bytes": 1755,
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "evidence/analysis-cases.json.gz": {
@@ -182,8 +182,8 @@
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "evidence/browser-review.json": {
-      "sha256": "b9e362d0b44b6fa7af61e60c2abe888992f5492818830e25ef145382597e0e54",
-      "bytes": 5331,
+      "sha256": "53f85ad91f21aadd4cb54bfbd392f96d067bb0710bf77d42a3c0fc1a52a32e0c",
+      "bytes": 5310,
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "evidence/browser-sqlite-verification.json": {
@@ -247,8 +247,8 @@
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "evidence/validation.json": {
-      "sha256": "d512f8495d80966c4f85ee87e6527d9efdf82a701e6124ff0c716a8f3120890a",
-      "bytes": 2887,
+      "sha256": "87ddb54ca4f23583bb3cc7b6317a8c80699156dbbc16da9a1b0160db42968b01",
+      "bytes": 2888,
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "examples/request.json": {
@@ -402,8 +402,8 @@
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "scripts/finalize_evidence.py": {
-      "sha256": "131396fa6913a9399e81c9aba9055684e46e65b7a5587aae8539739846f66829",
-      "bytes": 2802,
+      "sha256": "f1ce089627593d9d296deba1a1d8633380b4c5413c5446191807c5fc80dc6764",
+      "bytes": 2806,
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "scripts/qualify_analysis.py": {
@@ -427,8 +427,8 @@
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "scripts/verify_browser.py": {
-      "sha256": "daf3eaeb3a2b3676adc7cad4b8a2bc3da3a0064776870db7f5362f205eda49f6",
-      "bytes": 11626,
+      "sha256": "4f22a043ddda20636623242f51626b339ccc23654b771edcf92ec67f1435c3f3",
+      "bytes": 11632,
       "hash_mode": "UTF-8 text with LF line endings"
     },
     "scripts/verify_browser_exports.py": {

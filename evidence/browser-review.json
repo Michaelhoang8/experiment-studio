@@ -1,6 +1,6 @@
 {
   "schema": "experiment-studio-browser-review/v1",
-  "method": "Actual in-app browser operated through CUA, unedited JPEG captures and native link downloads.",
+  "method": "Actual in-app browser, unedited JPEG captures and native link downloads.",
   "url": "http://127.0.0.1:8909/",
   "theme": "Dark oxblood and coral; locally bundled Sora and Source Serif 4",
   "screenshots": [

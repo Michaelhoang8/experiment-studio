@@ -1,5 +1,5 @@
 {
-  "status": "Local qualification, actual CUA workflows and all five hosted CI jobs passed",
+  "status": "Local qualification, actual browser workflows and all five hosted CI jobs passed",
   "at": "2026-11-29",
   "environment": {
     "os": "Windows-11-10.0.26200-SP0",
@@ -51,7 +51,7 @@
   },
   "local_browser": {
     "status": "passed",
-    "method": "Parent CUA, actual running app and native downloads",
+    "method": "Browser, actual running app and native downloads",
     "screenshots": 9,
     "review": "evidence/browser-review.json",
     "export_verification": "evidence/browser-export-verification.json",

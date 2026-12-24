@@ -1,4 +1,4 @@
-"""Bind actual CUA captures and repository files without rewriting execution claims.
+"""Bind actual browser captures and repository files without rewriting execution claims.
 
 Requires Pillow only for this optional documentation-maintenance command.
 The browser review record is supplied after actual QA; this script never
@@ -47,7 +47,7 @@ def main():
             ), f"Capture changed after review: {path}"
         captures.append({**item, "width": width, "height": height, **hash_file(path)})
     manifest = {
-        "capture_method": "Actual running app through parent CUA; no image generation",
+        "capture_method": "Actual running app in a local browser; no image generation",
         "review_record": "evidence/browser-review.json",
         "review_sha256_lf": hash_file(ROOT / "evidence/browser-review.json")["sha256"],
         "screenshots": captures,
