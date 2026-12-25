@@ -323,8 +323,8 @@ def verify(database, cases_path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", default="data/experiment-studio.db")
-    parser.add_argument("--cases", default="evidence/analysis-cases.json.gz")
-    parser.add_argument("--report", default="evidence/independent-reconciliation.json")
+    parser.add_argument("--cases", default="tests/analysis-cases.json.gz")
+    parser.add_argument("--report", default="runtime/independent-reconciliation.json")
     args = parser.parse_args()
     result = verify(args.database, args.cases)
     Path(args.report).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

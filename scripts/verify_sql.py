@@ -58,7 +58,8 @@ def main():
             "actual_search_plan": plan,
             "scope": "Retained real SQL queries on all source projections; EXPLAIN records access strategy, not a speedup or scale claim.",
         }
-        (ROOT / "evidence/sql-reconciliation.json").write_text(
+        (ROOT / "runtime").mkdir(exist_ok=True)
+        (ROOT / "runtime/sql-reconciliation.json").write_text(
             json.dumps(report, indent=2) + "\n", encoding="utf-8"
         )
         print(json.dumps(report))

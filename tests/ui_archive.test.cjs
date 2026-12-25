@@ -90,6 +90,7 @@ function report(id, baseline = "fixture:1") {
   return {
     experiment: { id, created_date: "2014-02-01", partition: "controlled" },
     arms: [{ uid: baseline, ordinal: 1 }],
+    comparisons: [],
     baseline_uid: baseline,
     eligible: true,
     blockers: [],
@@ -240,14 +241,14 @@ test("unsaved options block freezing and send no request", async () => {
   });
   await h.api.freezePlan();
   assert.equal(calls, 0);
-  assert.match(h.get("notice").textContent, /Save your revised/);
+  assert.match(h.get("notice").textContent, /Save your changes/);
 });
 
 test("undefined rates draw no marker and accessible bounds use human units", () => {
   const h = harness();
   const missing = h.api.chartLine([0, 0.1], null, null);
   assert.equal(missing.children.filter((n) => n.tag === "circle").length, 0);
-  assert.match(missing.attributes["aria-label"], /undefined: no impressions/);
+  assert.match(missing.attributes["aria-label"], /Never shown/);
   const rate = h.api.chartLine([0, 0.1], [0.01, 0.03], 0.02);
   assert.match(rate.attributes["aria-label"], /2\.000%/);
   const difference = h.api.chartLine(
@@ -259,9 +260,9 @@ test("undefined rates draw no marker and accessible bounds use human units", () 
   );
   assert.match(
     difference.attributes["aria-label"],
-    /Bonferroni family interval/,
+    /allowing for every comparison/,
   );
-  assert.match(difference.attributes["aria-label"], /\+1\.000 pp/);
+  assert.match(difference.attributes["aria-label"], /\+1\.00 in 100/);
   h.api.state.tab = "contrasts";
   h.api.state.report = {
     ...report("blocked"),
@@ -273,10 +274,10 @@ test("undefined rates draw no marker and accessible bounds use human units", () 
   h.api.renderAnalysis();
   assert.match(
     h.get("method-note").textContent,
-    /withheld by the source-quality rules/,
+    /without a winner/,
   );
   assert.doesNotMatch(
     h.get("method-note").textContent,
-    /thin outer|thick inner/,
+    /thin line/,
   );
 });

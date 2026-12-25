@@ -16,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", default="data/experiment-studio.db")
     args = parser.parse_args()
-    original = gzip.decompress((ROOT / "evidence/analysis-cases.json.gz").read_bytes())
+    original = gzip.decompress((ROOT / "tests/analysis-cases.json.gz").read_bytes())
     outcomes = []
     for mutation, expected in (
         (
@@ -72,7 +72,8 @@ def main():
         "scope": "Three actual subprocess runs of the independent all-source oracle against separately mutated evidence files. Publisher sources and the live database are read-only.",
         "cases": outcomes,
     }
-    (ROOT / "evidence/oracle-mutations.json").write_text(
+    (ROOT / "runtime").mkdir(exist_ok=True)
+    (ROOT / "runtime/oracle-mutations.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(report))

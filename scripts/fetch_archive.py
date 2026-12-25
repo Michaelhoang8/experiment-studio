@@ -29,7 +29,7 @@ SOURCES = {
     ),
 }
 HEADERS = {
-    "User-Agent": "PortfolioDatasetResearch/1.0 (https://github.com/Michaelhoang8)"
+    "User-Agent": "ExperimentStudio/1.0 (https://github.com/Michaelhoang8)"
 }
 
 

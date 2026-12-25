@@ -12,3 +12,4 @@ archive/LICENSE-CC-BY-4.0.txt -text -whitespace
 linewatch/source/*.DAT -text
 linewatch/page/*-OFL.txt -text -whitespace
 survey/page/*-OFL.txt -text -whitespace
+headlines/fonts/*-OFL.txt -text -whitespace

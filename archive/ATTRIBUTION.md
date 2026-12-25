@@ -8,4 +8,4 @@ The three `source/*.csv.gz` files are lossless gzip wrappers around the exact of
 
 Changes made by this project: normalized SQLite projections; derived package/experiment identifiers; quality exclusions based on the publisher’s 2024 notice; statistical calculations; source-linked UI and analysis exports. The source archive itself is **not corrected**. Source-derived JSON reports, screenshots containing headlines and exported analysis data retain CC BY 4.0 attribution. The authors and publisher do not endorse this project.
 
-The original `exploratory`, `holdout` and `confirmatory` partition names are preserved. Using those file names does not make this retrospective portfolio analysis a registered report.
+The original `exploratory`, `holdout` and `confirmatory` partition names are preserved. Using those file names does not make this retrospective analysis a registered report.

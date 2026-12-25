@@ -1,6 +1,29 @@
 # Experiment Studio
 
-Three tools for telling a real difference from ordinary luck. One reads a survey about manners on planes. One watches a production line and decides when to stop it. One reads 32,487 headline tests from a news site.
+A news site ran 32,487 tests to find the headlines people click. This project uses them to show what works, and how often the “winner” was just lucky.
+
+<p align="center"><img src="headlines/film.webp" alt="Two real headlines side by side. One is picked, both show their click rates, and charts show which habits cost clicks" width="100%"></p>
+
+**Download the repo and open [`headlines/index.html`](headlines/index.html) in a browser.** Nothing to install.
+
+| Try this | What it does |
+| --- | --- |
+| **Which one got more clicks?** | Two real headlines for the same story, with the same picture. Guess which one readers picked. |
+| **Ask a question, lose readers** | Question marks cost 12% of the clicks and exclamation marks 13%. Writing about a person brought 10% more. |
+| **The winner is never as good as it looks** | A winner that looked 37% better than its group did 19% better with new readers. It came first again only 49% of the time. |
+| **Try one of yours** | Type a headline or an email subject and see which of those habits it has. |
+
+There’s more in here: [a survey about manners on planes](#is-it-rude-to-recline), [a factory alarm](#stop-the-line) and [a tool to look up any of the tests](#look-up-any-test).
+
+<details>
+<summary>How it works, and its limits</summary>
+
+- [`headlines/measure.py`](headlines/measure.py) compares each headline only with others in its own test that had the same picture, 61,488 headlines in 13,631 tests. Ranges come from resampling whole tests.
+- For the winners, it splits each headline’s readers in half at random, picks the winner on one half and scores it on the other.
+- `python -m headlines.measure` works it all out again, and `node headlines/build.mjs` packs the page.
+- These are averages. Headlines with a question differ from the rest in other ways too, so adding or removing one won’t change your clicks by exactly 12%. It’s one site, ten years ago.
+- Tests from June 25, 2013 to January 10, 2014 are left out, because [the archive’s keepers warn](https://upworthy.natematias.com/2024-06-upworthy-archive-update.html) that readers may not have been shared out fairly then.
+</details>
 
 ## Is it rude to recline?
 
@@ -50,105 +73,32 @@ A factory measures what it makes and plots it on a **control chart**. When a poi
 - The files carry NIST's public-domain notice. NIST does not endorse this project.
 </details>
 
-## Headline tests
+## Look up any test
 
-A retrospective experiment-analysis workbench built with **Python, SQL/SQLite, SciPy and JavaScript**. It uses the complete, real **Upworthy Research Archive**: 32,487 experiments, 150,817 headline-and-image packages, 538,272,878 impressions and 8,182,674 clicks.
+<p align="center"><img src="docs/screenshots/lookup.webp" alt="A search for climate, with six versions of one story and their click rates" width="100%"></p>
 
-![Actual package-rate workflow](docs/screenshots/packages.jpg)
+Search all 150,817 headlines, see who won and whether the gap is bigger than luck. You can save a comparison, lock it so it can’t be changed later, and download it. A second page checks a test of your own and works out how many people you need before you start.
 
-The interface puts source counts and intervals first: a monthly quality ruler, searchable experiment rail, package-rate and difference plots, original-record inspection, and a drawer for versioned analysis specifications. Sora and Source Serif 4 are bundled locally under the SIL Open Font License. Desktop and mobile use the same dark oxblood instrument layout.
-
-## What the project does
-
-- Verifies the exact publisher CSV bytes, preserves every original field and imports all three archive partitions in one SQLite transaction.
-- Applies a clearly labeled **project-derived** exclusion from the publisher’s 2024 randomization warning. Any arm inside the inclusive date window flags the whole test; original files remain unchanged.
-- Computes pointwise Wilson rates, Newcombe differences, Bonferroni family intervals and Holm-adjusted p-values for the complete comparator family. Sparse count tables use Fisher exact tests.
-- Saves retrospective specifications with idempotent creation, optimistic revision checks, durable audit history and immutable frozen versions. Exports bind both source rows and the statistical implementation.
-- Preserves the original aggregate experiment calculator and sample-size planner at `/legacy`.
-
-**25,424 experiments pass the project’s quality rules.** The 7,019 warning-window tests remain inspectable, but outcome comparisons are withheld. Other exclusions cover incomplete package identifiers. Eligibility does not establish original randomization, independent people or fixed-horizon stopping.
-
-![Actual difference intervals](docs/screenshots/differences.jpg)
-
-Holm p-values and Bonferroni intervals are labeled as different procedures. There is no correction across archive searches or changed comparators, no reconstructed participant logs, and no claim that a retrospective saved specification is preregistration. See [the statistical contract](docs/METHODS.md).
-
-## Run locally
-
-Requires Python 3.11–3.13. All source data needed to run is committed; there is no API key, paid service or live data dependency.
+It needs Python 3.11 to 3.13.
 
 ```sh
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Linux/macOS: . .venv/bin/activate
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 python run.py --port 8909
 ```
 
-Open **http://127.0.0.1:8909**. First startup creates the source-bound SQLite cache; later startups validate its projections. State is stored in the ignored `data/` directory. Use `--database path/to/separate.db` for a separate workspace. This loopback demonstration is not a production internet service.
-
-A useful walkthrough is the `climate` search and source ID `553082bb3734610024bb0000`: six packages, identical headlines, different image IDs. Its 12,141 impressions demonstrate why a package comparison cannot automatically be described as a headline-only effect.
-
-## Verification
-
-The retained [independent reconciliation](evidence/independent-reconciliation.json) checks **all 150,817 original rows and all 32,487 SQLite experiment projections** without importing application code. It also checks **413 deterministic real-data cases, 1,308 contrasts and 9,848 numerical assertions** through separate Wilson/chi-square implementation paths. Maximum observed discrepancy: **2.51 × 10⁻¹⁴**. Fisher checks share SciPy and are labeled accordingly.
-
-The local suite has **35 Python tests and 11 Node tests**, including actual HTTP requests, concurrent writes, malformed inputs, source corruption and deferred UI responses. [Actual process-death drills](evidence/process-recovery.json) terminate owned children before commit and after commit-before-ack; retries preserve one complete archive. Controlled fixtures are explicitly separate from publisher data.
-
-```sh
-python -m unittest discover -s tests -v
-node --test
-python check_js.py
-python scripts/qualify_lifecycle.py
-python scripts/build_archive.py
-python scripts/verify_archive.py
-python scripts/verify_sql.py
-```
-
-The [hosted workflow](.github/workflows/test.yml) runs cross-platform core checks, full source reconciliation/recomputation and an actual Chromium workflow with downloads and recording. Its current execution status is recorded in [validation evidence](evidence/validation.json); authored checks are not counted as executed before that run.
-
-## App in practice
-
-These are screenshots of the running application, not generated mockups. [Capture provenance](docs/screenshots/manifest.json) records exact files, dimensions and workflow context.
-
-| Workflow | Actual screenshot |
-| --- | --- |
-| Source package counts and Wilson intervals | [Package rates](docs/screenshots/packages.jpg) |
-| Pointwise and family difference intervals | [Differences](docs/screenshots/differences.jpg) |
-| Preserved original CSV fields | [Source records](docs/screenshots/source-records.jpg) |
-| Source-quality exclusions | [Archive quality](docs/screenshots/archive-quality.jpg) |
-| Saved, revised and frozen analysis | [Specification](docs/screenshots/specification.jpg) |
-| Warning-window experiment | [Excluded record](docs/screenshots/excluded.jpg) |
-| Narrow-screen workflow | [Mobile](docs/screenshots/mobile.jpg) |
-| Narrow-screen difference intervals | [Mobile differences](docs/screenshots/mobile-differences.jpg) |
-| Retained original calculator | [Aggregate lab](docs/screenshots/legacy.jpg) |
+Then open http://127.0.0.1:8909. The first start takes about half a minute while it builds its database.
 
 <details>
-<summary>More actual workflow screenshots</summary>
+<summary>How it is checked, and its limits</summary>
 
-![Original source record inspection](docs/screenshots/source-records.jpg)
-
-![Archive quality rules and counts](docs/screenshots/archive-quality.jpg)
-
-![Saved, revised and frozen retrospective specification](docs/screenshots/specification.jpg)
-
-![Excluded experiment with outcome comparisons withheld](docs/screenshots/excluded.jpg)
-
-![Actual mobile package workflow](docs/screenshots/mobile.jpg)
-
-![Actual mobile difference intervals](docs/screenshots/mobile-differences.jpg)
-
-![Retained dark aggregate calculator with authored inputs](docs/screenshots/legacy.jpg)
-
+- A second program that shares no code with the first checks every original row, and recalculates 413 real tests with 1,308 comparisons. The two never differ by more than 0.00000000000003.
+- Other checks kill the program halfway through a save, change the data on purpose to make sure it’s noticed, and run the whole thing in a real browser.
+- 25,424 tests count. The other 7,063 are there to look at, but don’t get a winner.
+- When several headlines are compared at once, a gap has to be bigger to count. That can’t cover searching through thousands of tests for a surprising one.
+- Nobody recorded when or why each test was stopped, or whether the same person was counted twice.
+- The formulas are in [METHODS.md](METHODS.md).
 </details>
 
-The two actual downloaded analyses are retained in [browser analysis](evidence/browser-analysis.json) and [frozen analysis](evidence/browser-frozen-analysis.json). [Independent source/numerical verification](evidence/browser-export-verification.json) reconciles those exact bytes to publisher rows; [independent SQLite verification](evidence/browser-sqlite-verification.json) matches the complete saved specification and every historical payload/timestamp.
+## Where the data comes from
 
-## Data source
-
-Data: Matias, Munger, Aubin Le Quéré and Ebersole’s [Upworthy Research Archive](https://upworthy.natematias.com/), published through [OSF](https://osf.io/jd64p/) under **CC BY 4.0**. The committed files are lossless wrappers of official version-1 CSVs from May 2021, **not a corrected archive**. [Source hashes](archive/source/sources.json), [the derived warning policy](archive/source/randomization-notice.json), [attribution](archive/ATTRIBUTION.md) and [full provenance](docs/PROVENANCE.md) are retained. Original application code is MIT; source-derived data and font licenses remain separate.
-
-[Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Threat model](docs/THREAT_MODEL.md) · [Historical aggregate lab](docs/LEGACY.md)
-
-The repository preserves its genuine history from the original [Portfolio Lab](https://github.com/Michaelhoang8/portfolio-lab) extraction at `ce14f2cf297c6dfbd5895b9138626b7e69530ec0`. No history is backdated.
-
-All [five hosted jobs passed](https://github.com/Michaelhoang8/experiment-studio/actions/runs/46316852126) for implementation commit `02790a5`, including Windows/Linux core checks, full-source numerical reproduction and actual Chromium workflows. [Retained run evidence](evidence/ci/run.json) · [browser checks](evidence/ci/workflow.json) · [actual automated recording, MP4, 4.08 seconds](evidence/ci/browser-run.mp4). This rapid CI recording includes the documented controlled text-injection fixture; it is not a human work log.
+Headlines: Matias, Munger, Aubin Le Quéré and Ebersole, [The Upworthy Research Archive](https://upworthy.natematias.com/), CC BY 4.0. The files here are the published ones, unchanged, and [more about them is here](archive/ATTRIBUTION.md). Code is MIT. Fonts: Passion One and Asap, SIL Open Font License.

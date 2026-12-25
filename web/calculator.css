@@ -1,0 +1,19 @@
+.sums { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 64px; padding-top: 40px; padding-bottom: 70px; }
+.sums h1 { font-size: clamp(34px, 3.4vw, 50px); line-height: 0.95; margin: 0 0 22px; }
+.sums p { font-size: 18px; line-height: 1.5; max-width: 58ch; }
+.sums form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+.sums label { font-size: 17px; font-weight: 700; color: #141414; align-content: end; }
+.sums input { font-size: 21px; font-weight: 700; border: 3px solid #141414; background: #fff; padding: 11px 13px; }
+.sums .wide { grid-column: 1 / -1; }
+.sums fieldset { border: 0; margin: 0; padding: 18px 20px 22px; background: #ececec; display: grid; gap: 16px; min-width: 0; }
+.sums legend { float: left; font: 700 27px/1 Passion, Impact, sans-serif; padding: 0; }
+.sums legend + label { clear: both; }
+.sums .primary { font: 700 26px/1 Passion, Impact, sans-serif; padding: 16px 24px; justify-self: start; }
+.result { margin-top: 26px; border-top: 5px solid #141414; padding-top: 18px; }
+.result h2 { font-size: clamp(30px, 3.2vw, 46px); line-height: 0.95; margin: 0 0 10px; }
+.result.yes h2 { color: #d10018; }
+.result .name { font-weight: 700; margin: 0 0 8px; }
+.sums .big { font: 700 clamp(30px, 3vw, 44px)/1 Passion, Impact, sans-serif; margin: 28px 0 12px; }
+.sums .small { color: #525252; font-size: 17px; }
+@media (max-width: 900px) { .sums { grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 28px 16px 56px; } }
+@media (max-width: 520px) { .sums form { grid-template-columns: minmax(0, 1fr); } }

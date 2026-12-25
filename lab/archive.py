@@ -13,8 +13,8 @@ from pathlib import Path
 
 import scipy
 
-from portfolio.db import connect
-from portfolio.validation import NotFoundError
+from workbench.db import connect
+from workbench.validation import NotFoundError
 from .statistics import analyze
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -1,28 +1,34 @@
 @font-face {
-  font-family: Sora;
-  src: url("/fonts/sora.ttf") format("truetype");
-  font-weight: 100 800;
+  font-family: "Passion";
+  src: url("/fonts/passion-one-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
-  font-family: "Source Serif";
-  src: url("/fonts/sourceserif4.ttf") format("truetype");
-  font-weight: 200 900;
+  font-family: "Asap";
+  src: url("/fonts/asap-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Asap";
+  src: url("/fonts/asap-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 :root {
-  color-scheme: dark;
-  --bg: #1c1015;
-  --surface: #25171c;
-  --soft: #302027;
-  --ink: #f1ded5;
-  --muted: #b69b9e;
-  --line: #51353c;
-  --coral: #ffa082;
-  --pink: #c98092;
-  --green: #b7c2a1;
-  font-family: Sora, sans-serif;
-  font-size: 16px;
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f5f5f5;
+  --soft: #ececec;
+  --ink: #141414;
+  --muted: #525252;
+  --line: #ececec;
+  --coral: #d10018;
+  --pink: #d10018;
+  --green: #525252;
+  font-family: Asap, sans-serif;
+  font-size: 18.5px;
   background: var(--bg);
   color: var(--ink);
 }
@@ -88,13 +94,13 @@ textarea {
   color: var(--ink);
   padding: 12px;
   border-radius: 0;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 textarea {
   resize: vertical;
 }
 label {
-  font-size: 14px;
+  font-size: 16.8px;
   display: grid;
   gap: 8px;
   color: var(--muted);
@@ -108,10 +114,10 @@ label {
 }
 .wordmark {
   position: relative;
-  font-size: 17px;
+  font-size: 18.5px;
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.4px;
+  letter-spacing: 0;
   text-decoration: none;
   padding-right: 35px;
 }
@@ -124,9 +130,9 @@ label {
   color: var(--coral);
 }
 .archive-label {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.8;
-  letter-spacing: 0.6px;
+  letter-spacing: 0;
   margin: 0;
   color: var(--ink);
 }
@@ -139,7 +145,7 @@ label {
   gap: 24px;
   align-items: center;
   margin-left: auto;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .masthead nav a {
   text-decoration: none;
@@ -147,7 +153,7 @@ label {
 .outline {
   border: 1px solid var(--line);
   padding: 12px 16px;
-  font-size: 14px;
+  font-size: 16.8px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -162,9 +168,9 @@ label {
 }
 #notice {
   padding: 14px 3.5vw;
-  background: #582432;
-  color: #ffd2c1;
-  font-size: 14px;
+  background: #ececec;
+  color: #d10018;
+  font-size: 16.8px;
 }
 main {
   padding: 0 3.5vw;
@@ -181,9 +187,9 @@ main {
 }
 .overview-heading h1 {
   font:
-    400 clamp(30px, 3.5vw, 54px) / 1.1 "Source Serif",
+    400 clamp(30px, 3.5vw, 54px) / 1.1 Asap,
     serif;
-  letter-spacing: -1.7px;
+  letter-spacing: 0;
   margin: 0 0 26px;
 }
 .overview-heading h1 em {
@@ -191,7 +197,7 @@ main {
   color: var(--coral);
 }
 .overview-heading p {
-  font-size: 13px;
+  font-size: 15.6px;
   color: var(--muted);
   text-align: right;
   max-width: 480px;
@@ -202,13 +208,13 @@ main {
   display: flex;
   gap: 20px;
   align-items: center;
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-size: 15px;
+  letter-spacing: 0;
   color: var(--muted);
   margin-bottom: 10px;
 }
 .ruler-heading button {
-  font-size: 12px;
+  font-size: 15px;
   letter-spacing: 0;
   padding: 4px 8px;
   border: 1px solid var(--line);
@@ -219,7 +225,7 @@ main {
   align-items: center;
   gap: 8px;
   letter-spacing: 0;
-  font-size: 12px;
+  font-size: 15px;
 }
 .legend i {
   width: 12px;
@@ -246,8 +252,8 @@ main {
 .month-ruler .bar {
   display: block;
   width: 100%;
-  background: #72505b;
-  border-top: 1px solid #aa7c89;
+  background: #c4c4c4;
+  border-top: 1px solid #d10018;
   min-height: 2px;
   transition: background 0.2s;
 }
@@ -264,14 +270,14 @@ main {
   outline-offset: 2px;
 }
 .month-ruler button:hover .bar {
-  background: #ce9caa;
+  background: #d10018;
 }
 .ruler-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
-  letter-spacing: 0.6px;
+  letter-spacing: 0;
   margin-top: 8px;
 }
 .workspace {
@@ -294,24 +300,24 @@ main {
   margin-top: 16px;
 }
 .filters label {
-  font-size: 12px;
+  font-size: 15px;
 }
 .filters select {
   padding: 9px 7px;
-  font-size: 12px;
+  font-size: 15px;
   min-width: 0;
 }
 .list-heading {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   padding: 24px 0 10px;
 }
 .list-heading span:last-child {
-  font-size: 12px;
-  letter-spacing: 0.5px;
+  font-size: 15px;
+  letter-spacing: 0;
 }
 .experiment-list {
   max-height: 610px;
@@ -331,14 +337,14 @@ main {
   background: var(--surface);
 }
 .experiment-item .date {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   display: block;
   margin-bottom: 8px;
 }
 .experiment-item .title {
   font:
-    400 18px/1.25 "Source Serif",
+    400 18.5px/1.25 Asap,
     serif;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -346,7 +352,7 @@ main {
   overflow: hidden;
 }
 .experiment-item .meta {
-  font-size: 12px;
+  font-size: 15px;
   display: block;
   color: var(--muted);
   margin-top: 10px;
@@ -355,7 +361,7 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 15px;
   border-top: 1px solid var(--line);
   padding-top: 15px;
 }
@@ -373,20 +379,20 @@ main {
   align-items: start;
 }
 .eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.7px;
+  font-size: 15px;
+  letter-spacing: 0;
   color: var(--muted);
   line-height: 1.8;
 }
 .analysis-heading h2 {
   font:
-    400 clamp(25px, 2.4vw, 36px) / 1.1 "Source Serif",
+    400 clamp(25px, 2.4vw, 36px) / 1.1 Asap,
     serif;
-  letter-spacing: -0.6px;
+  letter-spacing: 0;
   margin: 9px 0 22px;
 }
 .analysis-heading .outline {
-  font-size: 12px;
+  font-size: 15px;
   padding: 10px 12px;
   margin-top: 4px;
 }
@@ -396,7 +402,7 @@ main {
   gap: 28px;
 }
 .analysis-tabs button {
-  font-size: 14px;
+  font-size: 16.8px;
   padding: 12px 0;
   border-bottom: 2px solid transparent;
   white-space: nowrap;
@@ -409,7 +415,7 @@ main {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   margin: 24px 0 13px;
 }
@@ -425,7 +431,7 @@ main {
 .axis-label {
   padding-right: 16px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   align-self: end;
 }
 .axis-svg {
@@ -448,7 +454,7 @@ main {
   align-items: start;
 }
 .arm-letter {
-  font-size: 13px;
+  font-size: 15.6px;
   min-width: 25px;
   min-height: 25px;
   border: 1px solid var(--line);
@@ -457,15 +463,15 @@ main {
   color: var(--coral);
 }
 .arm-label {
-  font-family: "Source Serif", serif;
-  font-size: 19px;
+  font-family: Asap, serif;
+  font-size: 18.5px;
   line-height: 1.25;
   max-width: 450px;
   margin: 0;
 }
 .arm-sub {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   margin-top: 7px;
   line-height: 1.6;
 }
@@ -482,12 +488,12 @@ main {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 3px;
 }
 .arm-values strong {
-  font-size: 16px;
+  font-size: 18.5px;
   font-weight: 500;
   color: var(--ink);
 }
@@ -499,7 +505,7 @@ main {
 }
 .analysis-detail {
   padding: 22px 0;
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.8;
   color: var(--muted);
   display: flex;
@@ -518,13 +524,13 @@ main {
   gap: 18px;
 }
 .method-note span {
-  font-size: 12px;
-  letter-spacing: 0.8px;
+  font-size: 15px;
+  letter-spacing: 0;
   color: var(--coral);
   padding-top: 4px;
 }
 .method-note p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.8;
   color: var(--muted);
   margin: 0;
@@ -532,9 +538,9 @@ main {
 }
 .exclusion {
   padding: 15px 18px;
-  background: #43232e;
+  background: #ececec;
   border-left: 2px solid var(--pink);
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.7;
   margin: 0 0 16px;
 }
@@ -543,7 +549,7 @@ main {
   pointer-events: none;
 }
 .empty {
-  font-family: "Source Serif", serif;
+  font-family: Asap, serif;
   font-size: 24px;
   color: var(--muted);
   padding: 55px 15px;
@@ -554,13 +560,13 @@ main {
   padding: 18px 0;
 }
 .source-arm summary {
-  font-size: 14px;
+  font-size: 16.8px;
   cursor: pointer;
 }
 .source-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 15px;
   table-layout: fixed;
   margin-top: 15px;
 }
@@ -581,7 +587,7 @@ main {
   line-height: 1.65;
 }
 .source-caption {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.7;
   margin: 16px 0;
@@ -589,7 +595,7 @@ main {
 footer {
   padding: 25px 3.5vw;
   border-top: 1px solid var(--line);
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   display: flex;
   justify-content: space-between;
@@ -608,7 +614,7 @@ dialog {
   overflow: auto;
 }
 dialog::backdrop {
-  background: #10080dd6;
+  background: #ffffffd6;
   backdrop-filter: blur(3px);
 }
 .drawer {
@@ -626,7 +632,7 @@ dialog::backdrop {
 }
 .dialog-heading h2 {
   font:
-    400 32px/1.1 "Source Serif",
+    400 32px/1.1 Asap,
     serif;
   margin: 0;
 }
@@ -636,7 +642,7 @@ dialog::backdrop {
   color: var(--muted);
 }
 .drawer-intro {
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.8;
   color: var(--muted);
   margin: 24px 0;
@@ -647,14 +653,14 @@ dialog::backdrop {
 }
 .primary {
   background: var(--coral);
-  color: #31151b;
+  color: #f5f5f5;
   padding: 14px;
-  font-size: 14px;
+  font-size: 16.8px;
   font-weight: 500;
 }
 .primary:hover:not(:disabled) {
-  color: #31151b;
-  background: #ffbaa0;
+  color: #f5f5f5;
+  background: #d10018;
 }
 .plan-state {
   border-top: 1px solid var(--line);
@@ -662,12 +668,12 @@ dialog::backdrop {
   padding-top: 24px;
 }
 .plan-state > span {
-  font-size: 12px;
-  letter-spacing: 0.5px;
+  font-size: 15px;
+  letter-spacing: 0;
   color: var(--coral);
 }
 .plan-state p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.8;
   color: var(--muted);
   overflow-wrap: anywhere;
@@ -675,7 +681,7 @@ dialog::backdrop {
 .plan-actions {
   display: grid;
   gap: 15px;
-  font-size: 13px;
+  font-size: 15.6px;
   align-items: start;
   justify-items: start;
 }
@@ -686,7 +692,7 @@ dialog::backdrop {
 }
 .plan-state ol {
   padding-left: 18px;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -694,7 +700,7 @@ dialog::backdrop {
   border-top: 1px solid var(--line);
   padding-top: 18px;
   margin-top: 24px;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .drawer summary {
   cursor: pointer;
@@ -705,7 +711,7 @@ dialog::backdrop {
   border-bottom: 1px solid var(--line);
   padding: 12px 0;
   width: 100%;
-  font-size: 12px;
+  font-size: 15px;
   overflow-wrap: anywhere;
 }
 .drawer-methods {
@@ -713,11 +719,11 @@ dialog::backdrop {
 }
 .drawer-methods h3 {
   font:
-    400 24px "Source Serif",
+    400 24px Asap,
     serif;
 }
 .drawer-methods p {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -726,7 +732,7 @@ dialog::backdrop {
 }
 .quality-intro {
   font:
-    400 27px/1.4 "Source Serif",
+    400 27px/1.4 Asap,
     serif;
   max-width: 650px;
   margin: 30px 0;
@@ -734,7 +740,7 @@ dialog::backdrop {
 .quality-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .quality-table th,
 .quality-table td {
@@ -743,7 +749,7 @@ dialog::backdrop {
   border-bottom: 1px solid var(--line);
 }
 .quality-table th {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   font-weight: 400;
 }
@@ -752,7 +758,7 @@ dialog::backdrop {
   font-variant-numeric: tabular-nums;
 }
 .quality-limit {
-  font-size: 13px;
+  font-size: 15.6px;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -791,7 +797,7 @@ dialog::backdrop {
     gap: 12px;
   }
   .arm-label {
-    font-size: 17px;
+    font-size: 18.5px;
   }
   .arm-values {
     flex-wrap: wrap;
@@ -818,7 +824,7 @@ dialog::backdrop {
     align-items: start;
   }
   .wordmark {
-    font-size: 14px;
+    font-size: 16.8px;
   }
   .mark {
     font-size: 33px;
@@ -827,11 +833,11 @@ dialog::backdrop {
     gap: 13px;
     flex-wrap: wrap;
     justify-content: end;
-    font-size: 12px;
+    font-size: 15px;
     max-width: 210px;
   }
   .masthead nav button {
-    font-size: 12px;
+    font-size: 15px;
   }
   .masthead nav .outline {
     padding: 7px 9px;
@@ -854,17 +860,17 @@ dialog::backdrop {
   }
   .overview-heading p {
     text-align: left;
-    font-size: 12px;
+    font-size: 15px;
     max-width: none;
     margin-bottom: 24px;
   }
   .ruler-heading {
-    font-size: 12px;
+    font-size: 15px;
     gap: 8px;
     flex-wrap: wrap;
   }
   .legend {
-    font-size: 12px;
+    font-size: 15px;
     margin-left: 0;
   }
   .ruler-heading button {
@@ -875,7 +881,7 @@ dialog::backdrop {
     gap: 2px;
   }
   .ruler-labels {
-    font-size: 12px;
+    font-size: 15px;
   }
   .workspace {
     display: block;
@@ -888,7 +894,7 @@ dialog::backdrop {
     grid-template-columns: 1fr 1fr;
   }
   .search-label {
-    font-size: 13px;
+    font-size: 15.6px;
   }
   .list-heading {
     padding-top: 18px;
@@ -908,7 +914,7 @@ dialog::backdrop {
     scroll-snap-align: start;
   }
   .experiment-item .title {
-    font-size: 17px;
+    font-size: 18.5px;
     -webkit-line-clamp: 2;
   }
   .experiment-item.selected {
@@ -930,20 +936,20 @@ dialog::backdrop {
     margin-bottom: 17px;
   }
   .analysis-heading .outline {
-    font-size: 12px;
+    font-size: 15px;
     padding: 8px;
   }
   .eyebrow {
-    font-size: 12px;
+    font-size: 15px;
   }
   .analysis-tabs {
     gap: 22px;
   }
   .analysis-tabs button {
-    font-size: 12px;
+    font-size: 15px;
   }
   .plot-caption {
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.7;
     gap: 12px;
   }
@@ -962,7 +968,7 @@ dialog::backdrop {
     max-width: none;
   }
   .arm-sub {
-    font-size: 12px;
+    font-size: 15px;
     margin-top: 5px;
   }
   .arm-plot {
@@ -970,17 +976,17 @@ dialog::backdrop {
     margin-left: 35px;
   }
   .arm-values strong {
-    font-size: 17px;
+    font-size: 18.5px;
   }
   .arm-values {
-    font-size: 12px;
+    font-size: 15px;
     flex-wrap: nowrap;
   }
   .interval-svg {
     height: 36px;
   }
   .analysis-detail {
-    font-size: 12px;
+    font-size: 15px;
   }
   .method-note {
     display: block;
@@ -989,7 +995,7 @@ dialog::backdrop {
     margin-top: 10px;
   }
   .method-note span {
-    font-size: 12px;
+    font-size: 15px;
   }
   .source-table th {
     width: 110px;
@@ -997,12 +1003,12 @@ dialog::backdrop {
   .source-table td,
   .source-table th {
     padding: 8px 4px;
-    font-size: 12px;
+    font-size: 15px;
   }
   footer {
     display: block;
     padding: 22px 20px;
-    font-size: 12px;
+    font-size: 15px;
   }
   footer > * {
     display: block;
@@ -1015,7 +1021,7 @@ dialog::backdrop {
     padding: 22px;
   }
   .quality-table {
-    font-size: 12px;
+    font-size: 15px;
   }
   .quality-table td,
   .quality-table th {
@@ -1045,9 +1051,45 @@ body.modal-open {
 #drawer-notice {
   padding: 12px;
   margin: 0 0 18px;
-  background: #43232e;
-  color: #ffd2c1;
-  font-size: 13px;
+  background: #ececec;
+  color: #d10018;
+  font-size: 15.6px;
   line-height: 1.7;
   border-left: 2px solid var(--coral);
 }
+
+body { background: #fff; }
+h1, h2, h3, .wordmark, .arm-values strong, .experiment-item .title, .arm-label { font-family: Passion, Impact, sans-serif !important; font-weight: 700 !important; letter-spacing: 0; }
+.masthead { background: #e2001a; color: #fff; border: 0; padding: 20px 3.5vw; }
+.masthead .wordmark { font-size: clamp(38px, 4.4vw, 62px); line-height: 0.9; padding: 0; color: #fff; text-shadow: 3px 3px 0 #8f0011; }
+.masthead nav { font-size: 17px; font-weight: 700; flex-wrap: wrap; }
+.masthead nav button, .masthead nav a { color: #fff; font-weight: 700; border-color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.masthead nav button:hover, .masthead nav a:hover { color: #ffe135 !important; }
+.masthead nav .outline { background: #141414; border: 0; text-decoration: none; }
+.archive-overview { border-bottom: 5px solid #141414; }
+.overview-heading h1 { font-size: clamp(32px, 3.6vw, 52px); margin-bottom: 14px; }
+.month-ruler { height: 84px; }
+.month-ruler .bar { background: #141414; border: 0; }
+.month-ruler .risk-bar { background: #b5b5b5; }
+.legend i { background: #b5b5b5; }
+.month-ruler button.active { outline: 4px solid #00a7d6; }
+.month-ruler button:hover .bar { background: #e2001a; }
+.experiment-item { border-left-width: 8px; }
+.experiment-item.selected { border-left-color: #e2001a; background: #f1f1f1; }
+.experiment-item .title { font-size: 22px; line-height: 1.02; }
+.analysis-heading h2 { font-size: clamp(28px, 2.8vw, 40px); }
+.analysis-tabs button { font-weight: 700; font-size: 18px; }
+.analysis-tabs .active { border-bottom-width: 6px; border-color: #e2001a; color: #141414; }
+.arm-label { font-size: 23px; line-height: 1.04; }
+.arm-letter { background: #141414; color: #fff; border: 0; }
+.arm-values strong { font-size: 31px; line-height: 1; }
+.exclusion { background: #ffe135; color: #141414; font-weight: 700; }
+.outline { border: 2px solid #141414; font-weight: 700; }
+.primary { background: #e2001a; color: #fff; font-weight: 700; }
+.primary:hover:not(:disabled) { background: #8f0011; color: #fff; }
+#notice, #drawer-notice { background: #ffe135; color: #141414; font-weight: 700; }
+dialog::backdrop { background: rgba(20, 20, 20, 0.6); }
+footer { border-top: 5px solid #141414; }
+@media (max-width: 750px) { .masthead { display: block; padding: 16px; } .masthead nav { display: flex; gap: 12px 18px; margin: 14px 0 0; justify-content: flex-start; } .masthead nav a { display: inline; } }
+.filters { grid-template-columns: minmax(0, 1fr); }
+.filters select { font-size: 16px; }

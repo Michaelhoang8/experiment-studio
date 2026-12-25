@@ -7,7 +7,7 @@ import io
 from pathlib import Path
 
 from lab.archive import FIELDS, import_archive
-from portfolio.db import initialize
+from workbench.db import initialize
 
 
 def fixture(folder, mutate=None):

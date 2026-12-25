@@ -56,7 +56,6 @@ async def main():
             browser = await playwright.chromium.launch()
             context = await browser.new_context(
                 viewport={"width": 1440, "height": 1000},
-                record_video_dir=str(OUT / "video"),
                 accept_downloads=True,
             )
             page = await context.new_page()
@@ -65,14 +64,14 @@ async def main():
             await expect(page.locator(".experiment-item")).to_have_count(40)
             await page.evaluate("document.fonts.ready")
             assert await page.evaluate(
-                "document.fonts.check('16px Sora') && document.fonts.check('30px \"Source Serif\"')"
+                "document.fonts.check('16px Asap') && document.fonts.check('700 30px Passion')"
             )
             checks.append("real archive and locally bundled fonts loaded")
             await page.locator("#search").fill("climate")
-            await expect(page.locator("#list-count")).to_have_text("233 experiments")
+            await expect(page.locator("#list-count")).to_have_text("233 tests")
             await page.locator(f'.experiment-item[data-id="{TEST_ID}"]').click()
             await expect(page.locator("#selected-title")).to_have_text(
-                "Experiment 24bb0000"
+                "E beat A"
             )
             await expect(page.locator(".forest-row")).to_have_count(6)
             await expect(page.locator(".arm-values strong").first).to_have_text("0.15%")
@@ -97,9 +96,9 @@ async def main():
             await page.locator("#contrasts-tab").click()
             await expect(page.locator(".forest-row")).to_have_count(5)
             await expect(page.locator(".arm-values strong").first).to_have_text(
-                "+0.340 pp"
+                "+0.34 in 100"
             )
-            assert "Bonferroni family interval" in await page.locator(
+            assert "allowing for every comparison" in await page.locator(
                 ".interval-svg"
             ).first.get_attribute("aria-label")
             checks.append(
@@ -113,24 +112,24 @@ async def main():
                 == "hidden"
             )
             await page.locator("#question").fill(
-                "CI retrospective climate package comparison"
+                "Did a different picture help this climate story?"
             )
             await page.locator("#save-plan").click()
-            await expect(page.locator("#plan-status")).to_have_text("DRAFT · VERSION 1")
+            await expect(page.locator("#plan-status")).to_have_text("Saved, version 1")
             await page.locator("#alpha").select_option("0.01")
             await expect(page.locator("#save-plan")).to_be_enabled()
             await page.locator("#freeze-plan").click()
             await expect(page.locator("#notice")).to_have_text(
-                "Save your revised options before freezing."
+                "Save your changes before locking."
             )
             checks.append(
                 "unsaved options cannot silently freeze the preceding version"
             )
             await page.locator("#save-plan").click()
-            await expect(page.locator("#plan-status")).to_have_text("DRAFT · VERSION 2")
+            await expect(page.locator("#plan-status")).to_have_text("Saved, version 2")
             await page.locator("#freeze-plan").click()
             await expect(page.locator("#plan-status")).to_have_text(
-                "FROZEN · VERSION 3"
+                "Locked, version 3"
             )
             await expect(page.locator("#alpha")).to_be_disabled()
             async with page.expect_download() as event:
@@ -148,25 +147,25 @@ async def main():
             await page.reload()
             await expect(page.locator(".experiment-item")).to_have_count(40)
             await page.locator("#options-open").click()
-            await page.get_by_text("Saved specifications", exact=True).click()
+            await page.get_by_text("Saved before", exact=True).click()
             await page.locator(".saved-plan").first.click()
             await expect(page.locator("#plan-status")).to_have_text(
-                "FROZEN · VERSION 3"
+                "Locked, version 3"
             )
             await expect(page.locator("#selected-title")).to_have_text(
-                "Experiment 24bb0000"
+                "Too close to call"
             )
-            await page.get_by_role("button", name="Close analysis options").click()
+            await page.get_by_role("button", name="Close", exact=True).click()
             checks.append("frozen specification survives real browser reload")
             await page.locator("#quality-open").click()
             await expect(page.locator("#quality-content")).to_contain_text("7,019")
             await page.screenshot(path=str(OUT / "archive-quality.png"))
-            await page.get_by_role("button", name="Close archive quality").click()
+            await page.get_by_role("button", name="Close this list").click()
             await page.locator("#quality").select_option("notice")
             await expect(page.locator("#exclusion")).to_be_visible()
             await page.locator("#contrasts-tab").click()
             await expect(page.locator("#forest")).to_have_text(
-                "Comparisons are withheld for this experiment."
+                "This test doesn’t get a winner."
             )
             checks.append(
                 "publisher-warning records retain source counts but withhold outcome comparisons"
@@ -182,7 +181,7 @@ async def main():
             assert await page.evaluate(
                 "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
             )
-            await page.get_by_role("button", name="Close analysis options").click()
+            await page.get_by_role("button", name="Close", exact=True).click()
             checks.append("390px page and drawer have no horizontal overflow")
 
             # Controlled hostile text is labeled, isolated and never added to the publisher database.
@@ -198,7 +197,7 @@ async def main():
             await page.locator("#quality").select_option("eligible")
             await page.locator("#search").fill(TEST_ID)
             await expect(page.locator("#selected-title")).to_have_text(
-                "Experiment 24bb0000"
+                "E beat A"
             )
             await page.locator("#rates-tab").click()
             await expect(page.locator(".arm-label").first).to_have_text(
@@ -208,14 +207,21 @@ async def main():
             assert await page.locator("#forest img").count() == 0
             checks.append("controlled untrusted headline renders as literal text")
             await page.unroute(f"**/api/archive/experiments/{TEST_ID}?*", hostile)
-            await page.goto(base + "/legacy")
-            assert "Sora" in await page.evaluate(
+            await page.goto(base + "/calculator")
+            assert "Asap" in await page.evaluate(
                 "getComputedStyle(document.body).fontFamily"
             )
             assert await page.locator("#experiment-form").count() == 1
-            checks.append(
-                "original aggregate calculator remains available with dark typography"
+            await page.locator("#experiment-form button").click()
+            await expect(page.locator("#results h2").first).to_have_text(
+                "Yes, it did better"
             )
+            await expect(page.locator("#plan")).to_contain_text("people for each one")
+            assert await page.evaluate(
+                "document.documentElement.scrollWidth <= document.documentElement.clientWidth"
+            )
+            await page.screenshot(path=str(OUT / "calculator.png"), full_page=True)
+            checks.append("the calculator answers in words")
             assert not errors, errors
             await context.close()
             await browser.close()
@@ -233,7 +239,6 @@ async def main():
                     "page_errors": errors,
                     "actual_source_experiment": TEST_ID,
                     "controlled_fixture": "One intercepted response with an HTML-looking headline; no source/database modification",
-                    "recording": "Actual automated Chromium workflow; no narrated audio",
                 },
                 indent=2,
             )

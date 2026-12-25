@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You won't believe which one won</title>
+<meta name="description" content="Two real headlines, one picture, thousands of readers. Guess which got more clicks, then see what 13,631 tests say about writing one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23e2001a'/%3E%3Cpath d='M16 3l3 7 7-3-3 7 7 3-7 3 3 7-7-3-3 7-3-7-7 3 3-7-7-3 7-3-3-7 7 3z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Passion;src:url(data:font/woff2;base64,@@FAT@@) format("woff2");font-weight:700}
+@font-face{font-family:Asap;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:500}
+@font-face{font-family:Asap;src:url(data:font/woff2;base64,@@BOLD@@) format("woff2");font-weight:700}
+:root{--red:#e2001a;--dark:#8f0011;--ink:#141414;--cyan:#00a7d6;--sun:#ffe135;--grey:#ececec}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:500 18.5px/1.5 Asap,sans-serif}
+h1,h2,.fat{font-family:Passion,Impact,sans-serif;font-weight:700;line-height:.94;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(38px,5.4vw,70px);margin-bottom:.3em}
+p{margin:0 0 .8em;max-width:60ch}
+a{color:#b30015;font-weight:700}
+:focus-visible{outline:5px solid var(--cyan);outline-offset:3px}
+.wide{max-width:1140px;margin:0 auto;padding:0 28px}
+header{background:var(--red);color:#fff;position:relative;overflow:hidden}
+header .wide{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:center;padding-top:40px;padding-bottom:36px}
+h1{font-size:clamp(62px,11vw,156px);line-height:.86;text-shadow:5px 5px 0 var(--dark)}
+.burst{width:250px;height:250px;transform:rotate(9deg)}
+.strap{background:var(--ink);color:#fff;font-size:clamp(18px,2vw,23px);font-weight:700;padding:14px 0}
+section{padding-top:62px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.head{font:700 clamp(31px,3.9vw,50px)/1 Passion,Impact,sans-serif;text-align:left;background:#fff;color:var(--ink);border:6px solid var(--ink);padding:24px 26px 74px;cursor:pointer;position:relative;min-height:300px;display:flex;flex-direction:column;overflow-wrap:break-word}
+.head:not(:disabled):hover{background:var(--sun)}
+.head:disabled{cursor:default}
+.head.won{background:var(--red);border-color:var(--red);color:#fff}.head.lost{background:var(--grey);border-color:var(--grey);color:#4b4b4b}
+.head span{position:absolute;left:26px;bottom:18px;font:700 20px/1.3 Asap,sans-serif}
+.head.mine::after{content:"Your pick";position:absolute;right:-6px;top:-22px;background:var(--cyan);color:#fff;font:700 19px/1 Asap;padding:9px 14px 10px;transform:rotate(3deg)}
+.row{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:22px;min-height:62px;font-weight:700;font-size:21px}
+.go{font:700 28px/1 Passion,Impact;background:var(--ink);color:#fff;border:0;padding:16px 26px 15px;cursor:pointer}
+.go:hover{background:var(--dark)}
+.chart{margin-top:22px}
+.bar{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:20px;align-items:center;padding:7px 0;font-weight:700;line-height:1.2}
+.track{position:relative;height:46px;background:linear-gradient(90deg,transparent calc(50% - 1.5px),var(--ink) 0 calc(50% + 1.5px),transparent 0)}
+.track i{position:absolute;top:4px;bottom:4px;background:var(--red)}.track i.down{background:#6e6e6e}
+.track u{position:absolute;top:21px;height:4px;background:var(--ink)}
+.track b{position:absolute;top:0;line-height:46px;font:700 30px/46px Passion,Impact;white-space:nowrap}
+.scale{display:grid;grid-template-columns:repeat(2,1fr);margin-left:calc(19rem + 20px);font-weight:700;font-size:17px}.scale span:last-child{text-align:right}
+.shrink{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px;align-items:end}
+.shrink div{padding:20px 24px 14px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.shrink b{font:700 clamp(70px,11vw,140px)/.85 Passion,Impact;display:block}
+.shrink .a{background:var(--red);height:380px}.shrink .z{background:var(--ink);height:var(--h)}
+.shrink p{margin:8px 0 0;font-weight:700;line-height:1.3}
+textarea{width:100%;font:700 clamp(27px,3.4vw,42px)/1.08 Passion,Impact,sans-serif;border:6px solid var(--ink);padding:18px 22px;min-height:130px;resize:vertical;color:var(--ink);background:#fff}
+label{font-weight:700;display:block;margin-bottom:8px}
+.found{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.found li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;background:var(--grey);padding:12px 18px;font-weight:700;border-left:14px solid var(--ink)}.found .up{border-color:var(--red)}.found .down{border-color:#6e6e6e}
+footer{background:var(--ink);color:#eee;margin-top:84px;padding:42px 0 48px;font-size:17px}footer h2{color:#fff;font-size:38px}footer a{color:var(--sun)}footer p{max-width:84ch}
+@media(max-width:760px){.wide{padding:0 14px}header .wide{grid-template-columns:minmax(0,1fr);padding-top:24px;padding-bottom:22px}.burst{display:none}.pair{grid-template-columns:minmax(0,1fr);gap:20px}.head{min-height:0;padding:18px 18px 62px;border-width:5px}.head span{left:18px}.bar{grid-template-columns:minmax(0,1fr);gap:0}.scale{margin-left:0}.shrink{gap:10px}.shrink .a{height:300px}.shrink .z{height:calc(var(--h)*.79)}.shrink div{padding:14px}section{padding-top:48px}}
+</style>
+</head>
+<body>
+<header><div class="wide"><h1>You won't believe which one won</h1><svg class="burst" viewBox="-125 -125 250 250" aria-hidden="true"><path id="star" fill="#ffe135"/><text text-anchor="middle" font-family="Passion,Impact" font-weight="700" fill="#141414"><tspan x="0" y="-14" font-size="46">@@SHOWN@@</tspan><tspan x="0" y="24" font-size="40">million</tspan><tspan x="0" y="58" font-size="34">readers!</tspan></text></svg></div></header>
+<div class="strap"><div class="wide">Real headlines, tested against each other by a news site from 2013 to 2015</div></div>
+<main class="wide">
+  <section style="padding-top:44px">
+    <h2>Which one got more clicks?</h2>
+    <p>Same story, same picture, same time. Readers were shown one or the other at random.</p>
+    <div class="pair"><button class="head" id="a" type="button"></button><button class="head" id="b" type="button"></button></div>
+    <div class="row"><button class="go" id="next" type="button" hidden>Next pair</button><span id="say" aria-live="polite">Pick one.</span></div>
+  </section>
+  <section>
+    <h2>Ask a question, lose readers</h2>
+    <p>I compared @@HEADLINES@@ headlines, each one only with others from its own test. Asking a question cost @@QUESTION@@% of the clicks. An exclamation mark cost @@EXCLAIM@@%. The best habit was simply writing about a person: @@PERSON@@% more.</p>
+    <div class="scale"><span>fewer clicks</span><span>more clicks</span></div>
+    <div class="chart" id="chart"></div>
+    <p style="margin-top:18px">The thin line shows how far off each number could be by luck. These are averages, and headlines with a question differ in other ways too. Adding “she” to a dull story won't save it.</p>
+  </section>
+  <section>
+    <h2>The winner is never as good as it looks</h2>
+    <p>Here's what a test report won't tell you. I picked each winner using a random half of its readers, then checked it on the other half.</p>
+    <div class="shrink"><div class="a"><b>+@@PROMISED@@%</b><p>is how much better the winner looked than the average of its group</p></div><div class="z" id="z"><b>+@@DELIVERED@@%</b><p>is what it did with new readers</p></div></div>
+    <p style="margin-top:20px">The winner is partly good and partly lucky, and the luck doesn't come back. It came first again only @@AGAIN@@% of the time. If a test says a change is worth 37%, plan for about half.</p>
+  </section>
+  <section>
+    <h2>Try one of yours</h2>
+    <label for="mine">Your headline, email subject or title</label>
+    <textarea id="mine" spellcheck="true">Why did she quit? You'll never guess!</textarea>
+    <ul class="found" id="found" aria-live="polite"></ul>
+    <p style="margin-top:16px">This can't tell you if it's any good. It only says how headlines with the same habits did on one site, ten years ago.</p>
+  </section>
+</main>
+<footer><div class="wide">
+  <h2>Good to know</h2>
+  <p>The site is Upworthy, and it published every test it ran. I left out any test from June 2013 to January 2014, because the archive's keepers warn that readers may not have been shared out fairly then, and any headline shown fewer than 1,000 times. That leaves @@TESTS@@ tests.</p>
+  <p>The game only uses pairs with a gap too big to be luck, and skips the heaviest subjects. The headlines are printed as they were, spelling mistakes included.</p>
+  <p>Headlines and counts: <a href="https://upworthy.natematias.com/">The Upworthy Research Archive</a>, Matias, Munger, Aubin Le Quéré and Ebersole, Scientific Data 8, 195 (2021), CC BY 4.0.</p>
+</div></footer>
+<script>
+const RESULTS = @@RESULTS@@, PAIRS = @@PAIRS@@;
+@@CODE@@
+</script>
+</body>
+</html>

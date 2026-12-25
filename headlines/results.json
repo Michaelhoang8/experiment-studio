@@ -1,0 +1,93 @@
+{
+ "tests": 13631,
+ "headlines": 61488,
+ "shown": 222309270,
+ "habits": {
+  "exclaim": {
+   "name": "Has an exclamation mark",
+   "tests": 1053,
+   "lift": -13.0,
+   "low": -15.2,
+   "high": -10.7,
+   "won": 40.3
+  },
+  "question": {
+   "name": "Asks a question",
+   "tests": 5945,
+   "lift": -11.5,
+   "low": -12.5,
+   "high": -10.6,
+   "won": 39.0
+  },
+  "how": {
+   "name": "Starts with why, how or what",
+   "tests": 3238,
+   "lift": -9.8,
+   "low": -11.0,
+   "high": -8.4,
+   "won": 40.9
+  },
+  "short": {
+   "name": "Is the short one",
+   "tests": 6795,
+   "lift": -8.3,
+   "low": -9.4,
+   "high": -7.1,
+   "won": 43.1
+  },
+  "cheer": {
+   "name": "Has a cheery word, like amazing or love",
+   "tests": 3359,
+   "lift": -1.4,
+   "low": -2.7,
+   "high": 0.0,
+   "won": 50.1
+  },
+  "you": {
+   "name": "Says you or your",
+   "tests": 7044,
+   "lift": -0.9,
+   "low": -1.9,
+   "high": 0.1,
+   "won": 49.4
+  },
+  "gloom": {
+   "name": "Has a gloomy word, like worst or never",
+   "tests": 3439,
+   "lift": 3.0,
+   "low": 1.6,
+   "high": 4.4,
+   "won": 54.2
+  },
+  "number": {
+   "name": "Has a number in it",
+   "tests": 4639,
+   "lift": 4.9,
+   "low": 3.4,
+   "high": 6.1,
+   "won": 55.4
+  },
+  "this": {
+   "name": "Says this or these",
+   "tests": 6995,
+   "lift": 5.4,
+   "low": 4.3,
+   "high": 6.4,
+   "won": 56.0
+  },
+  "person": {
+   "name": "Is about a he or a she",
+   "tests": 4353,
+   "lift": 10.4,
+   "low": 9.1,
+   "high": 11.7,
+   "won": 60.7
+  }
+ },
+ "curse": {
+  "sets": 13980,
+  "promised": 37,
+  "delivered": 19,
+  "again": 49
+ }
+}

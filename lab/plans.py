@@ -4,7 +4,7 @@ import json
 import re
 from datetime import datetime, timezone
 
-from portfolio.validation import ConflictError, NotFoundError
+from workbench.validation import ConflictError, NotFoundError
 from .archive import canonical, digest, test_detail
 
 

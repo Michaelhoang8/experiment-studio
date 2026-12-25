@@ -10,68 +10,63 @@
   <body>
     <header class="masthead">
       <a href="/" class="wordmark"
-        >EXPERIMENT<br />STUDIO<span class="mark" aria-hidden="true">×</span></a
+        >Look up any headline test</a
       >
-      <p class="archive-label">
-        UPWORTHY RESEARCH ARCHIVE<br /><span
-          >2013–2015 · Aggregate package tests</span
-        >
-      </p>
       <nav>
-        <button id="quality-open">Data quality</button
-        ><a href="/legacy">Aggregate lab</a
-        ><button id="options-open" class="outline">Analysis options</button>
+        <button id="quality-open">Which tests count?</button
+        ><a href="/calculator">Check a test of yours</a
+        ><button id="options-open" class="outline">Change or save this</button>
       </nav>
     </header>
     <div id="notice" role="status" aria-live="polite"></div>
     <main>
       <section class="archive-overview" aria-labelledby="overview-title">
         <div class="overview-heading">
-          <h1 id="overview-title">Package <em>experiments</em></h1>
-          <p id="archive-total">Loading the source-bound archive…</p>
+          <h1 id="overview-title">Every test the site ran</h1>
+          <p id="archive-total">Loading 32,487 tests…</p>
         </div>
         <div class="ruler-heading">
-          <span>EXPERIMENT CREATION MONTH</span
+          <span>Tests each month. Pick one.</span
           ><button id="all-months">All months</button
-          ><span class="legend"><i></i> Publisher warning window</span>
+          ><span class="legend"><i></i> may not have been fair</span>
         </div>
         <div
           id="month-ruler"
           class="month-ruler"
-          aria-label="Filter by package creation month"
+          aria-label="Pick a month"
         ></div>
         <div class="ruler-labels">
-          <span>JAN 2013</span><span>JAN 2014</span><span>APR 2015</span>
+          <span>January 2013</span><span>January 2014</span><span>April 2015</span>
         </div>
       </section>
       <section class="workspace">
-        <aside class="experiment-rail" aria-label="Archive experiments">
+        <aside class="experiment-rail" aria-label="Tests">
           <label class="search-label"
-            >Find an experiment<input
+            >Search<input
               id="search"
               type="search"
-              placeholder="Headline or source ID"
+              placeholder="A word from a headline"
               maxlength="120"
           /></label>
           <div class="filters">
             <label
-              >Archive partition<select id="partition">
-                <option value="all">All partitions</option>
-                <option>exploratory</option>
-                <option>holdout</option>
-                <option>confirmatory</option>
+              >File<select id="partition">
+                <option value="all">All three files</option>
+                <option value="exploratory">Exploratory</option>
+                <option value="holdout">Holdout</option>
+                <option value="confirmatory">Confirmatory</option>
               </select></label
             ><label
-              >Quality<select id="quality">
-                <option value="eligible">Eligible</option>
-                <option value="excluded">Excluded</option>
-                <option value="notice">Notice window</option>
-                <option value="all">All records</option>
+              >Show<select id="quality">
+                <option value="eligible">Tests that count</option>
+                <option value="excluded">Left out</option>
+                <option value="notice">Maybe unfair</option>
+                <option value="all">Everything</option>
               </select></label
             >
           </div>
           <div class="list-heading">
-            <span id="list-count">Loading…</span><span>NEWEST FIRST</span>
+            <span id="list-count">Loading…</span><span>Newest first</span>
           </div>
           <div id="experiment-list" class="experiment-list"></div>
           <div class="paging">
@@ -79,16 +74,16 @@
             ><button id="next">Next</button>
           </div>
         </aside>
-        <section class="analysis" aria-label="Selected experiment">
+        <section class="analysis" aria-label="Chosen test">
           <div class="analysis-heading">
             <div>
               <span id="selected-meta" class="eyebrow"
-                >SELECT AN EXPERIMENT</span
+                >Pick a test</span
               >
-              <h2 id="selected-title">Package comparison</h2>
+              <h2 id="selected-title">Which one won?</h2>
             </div>
             <a id="export" class="outline disabled" aria-disabled="true"
-              >Export analysis</a
+              >Download</a
             >
           </div>
           <div id="exclusion" class="exclusion" hidden></div>
@@ -99,25 +94,24 @@
               role="tab"
               aria-selected="true"
             >
-              Package rates</button
+              Who got clicks</button
             ><button id="contrasts-tab" role="tab" aria-selected="false">
-              Differences</button
+              The gap</button
             ><button id="source-tab" role="tab" aria-selected="false">
-              Source records
+              The raw record
             </button>
           </div>
           <div class="plot-caption">
-            <span id="plot-caption">Clicks / impressions</span
-            ><span id="confidence-label">95% pointwise Wilson intervals</span>
+            <span id="plot-caption">Clicks out of times shown</span
+            ><span id="confidence-label">The line is the 95% range</span>
           </div>
           <div id="forest" class="forest" aria-live="polite"></div>
           <div id="source-records" hidden></div>
           <div id="analysis-detail" class="analysis-detail"></div>
           <div class="method-note">
-            <span>INTERPRETATION</span>
+            <span>Careful</span>
             <p id="method-note">
-              Retrospective aggregate analysis. Original stopping rules and
-              participant assignments are unavailable.
+              Nobody recorded when or why each test was stopped.
             </p>
           </div>
         </section>
@@ -129,93 +123,85 @@
         href="https://upworthy.natematias.com/2024-06-upworthy-archive-update.html"
         target="_blank"
         rel="noreferrer"
-        >Publisher’s 2024 quality notice</a
-      ><span>Original OSF version 1 + project-derived exclusions</span>
+        >The archive’s warning about unfair tests</a
+      ><span>The first version of the archive, unchanged</span>
     </footer>
     <dialog id="options" class="drawer">
       <div class="dialog-heading">
-        <h2>Analysis options</h2>
+        <h2>Change or save this</h2>
         <button
           class="close"
           data-close="options"
-          aria-label="Close analysis options"
+          aria-label="Close"
         >
           ×
         </button>
       </div>
       <p class="drawer-intro">
-        All other packages versus one comparator. A changed comparator creates a
-        different analysis family.
+        Every other headline is compared with one of them. You choose which.
       </p>
       <div id="drawer-notice" role="status" aria-live="polite"></div>
       <form id="analysis-form">
-        <label>Comparator<select id="baseline"></select></label
+        <label>Compare with<select id="baseline"></select></label
         ><label
-          >Nominal confidence<select id="alpha">
+          >How sure<select id="alpha">
             <option value="0.1">90%</option>
             <option value="0.05" selected>95%</option>
             <option value="0.01">99%</option>
           </select></label
         ><label
-          >Retrospective analysis question<textarea
+          >Your question<textarea
             id="question"
             rows="3"
             maxlength="1000"
           >
-How do package click-through rates differ from the source-order comparator?</textarea
+Did any of these do better than the first one?</textarea
           ></label
         ><button id="save-plan" type="submit" class="primary">
-          Save specification
+          Save
         </button>
       </form>
       <section class="plan-state">
-        <span id="plan-status">UNSAVED RETROSPECTIVE SPECIFICATION</span>
+        <span id="plan-status">Not saved</span>
         <p id="plan-info">
-          Saving is not preregistration. Source counts and the entire contrast
-          family are bound to each version.
+          Each save keeps the numbers it was made from. Locking one stops it being changed later.
         </p>
         <div class="plan-actions">
-          <button id="freeze-plan" disabled>Freeze version</button
+          <button id="freeze-plan" disabled>Lock this version</button
           ><a id="plan-export" class="disabled" aria-disabled="true"
-            >Export frozen analysis</a
-          ><button id="new-plan">New specification</button>
+            >Download locked version</a
+          ><button id="new-plan">Start a new one</button>
         </div>
         <ol id="plan-history"></ol>
       </section>
       <details>
-        <summary>Saved specifications</summary>
+        <summary>Saved before</summary>
         <div id="saved-plans"></div>
       </details>
       <div class="drawer-methods">
-        <h3>Methods</h3>
+        <h3>The sums</h3>
         <p>
-          Package rates: pointwise Wilson. Differences: Newcombe Wilson. Family
-          intervals: Bonferroni adjustment. P-values: two-sided pooled z, or
-          Fisher exact for sparse expected counts, with Holm correction.
+          Ranges are Wilson, and Newcombe for the gap, widened with Bonferroni when several headlines are compared at once. The chance figures are a two-sided z test, or Fisher’s exact test for small counts, with Holm’s correction.
         </p>
         <p>
-          One experiment per family. Archive searches and changed comparators
-          are not covered by that correction.
+          That covers one test. It can’t cover searching through thousands of them for a surprising one.
         </p>
       </div>
     </dialog>
     <dialog id="quality-dialog" class="quality-dialog">
       <div class="dialog-heading">
-        <h2>Archive quality</h2>
+        <h2>Which tests count?</h2>
         <button
           class="close"
           data-close="quality-dialog"
-          aria-label="Close archive quality"
+          aria-label="Close this list"
         >
           ×
         </button>
       </div>
       <div id="quality-content"></div>
       <p class="quality-limit">
-        The warning window is applied to any arm’s creation date, inclusively,
-        from 25 June 2013 through 10 January 2014. Source timezone is unknown.
-        This is a project-derived flag based on the publisher notice, not a
-        corrected publisher archive.
+        The archive’s keepers warn that readers may not have been shared out fairly from June 25, 2013 to January 10, 2014. I leave out any test with a headline made in those dates.
       </p>
     </dialog>
   </body>

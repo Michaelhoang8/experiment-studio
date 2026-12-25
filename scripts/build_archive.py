@@ -8,14 +8,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from portfolio.db import initialize, connect
+from workbench.db import initialize, connect
 from lab.archive import import_archive, summary
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", default="data/experiment-studio.db")
-    parser.add_argument("--report", default="evidence/archive-import.json")
+    parser.add_argument("--report", default="runtime/archive-import.json")
     args = parser.parse_args()
     initialize(args.database)
     import_archive(args.database)

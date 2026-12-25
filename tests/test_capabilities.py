@@ -6,9 +6,9 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from portfolio import capabilities as c, ml_apps as ml, services
-from portfolio.db import initialize, connect, SCHEMA
-from portfolio.validation import ValidationError, NotFoundError
+from workbench import capabilities as c, ml_apps as ml, services
+from workbench.db import initialize, connect, SCHEMA
+from workbench.validation import ValidationError, NotFoundError
 
 class AnalysisCapabilities(unittest.TestCase):
 

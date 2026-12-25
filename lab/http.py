@@ -1,4 +1,4 @@
-"""Loopback HTTP surface for the archive workbench; legacy API stays intact."""
+"""Loopback HTTP surface for the archive workbench; everything else goes to the calculator."""
 
 import json
 import re
@@ -7,9 +7,9 @@ from contextlib import closing
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from portfolio.db import connect
-from portfolio.json_input import decode, read_exact
-from portfolio.validation import ConflictError, NotFoundError
+from workbench.db import connect
+from workbench.json_input import decode, read_exact
+from workbench.validation import ConflictError, NotFoundError
 from . import archive, plans
 
 WEB = Path(__file__).resolve().parents[1] / "web"
@@ -70,20 +70,17 @@ def wrap_handler(base, database):
 
         def do_GET(self):
             path = urlsplit(self.path).path
-            if path in ("/legacy", "/legacy/"):
-                original = self.path
-                self.path = "/"
-                try:
-                    return super().do_GET()
-                finally:
-                    self.path = original
             static = {
                 "/": ("index.html", "text/html; charset=utf-8"),
                 "/lab.js": ("app.js", "text/javascript; charset=utf-8"),
                 "/lab.css": ("style.css", "text/css; charset=utf-8"),
-                "/legacy-dark.css": ("legacy-dark.css", "text/css; charset=utf-8"),
-                "/fonts/sora.ttf": ("fonts/sora.ttf", "font/ttf"),
-                "/fonts/sourceserif4.ttf": ("fonts/sourceserif4.ttf", "font/ttf"),
+                "/calculator": ("calculator.html", "text/html; charset=utf-8"),
+                "/calculator.css": ("calculator.css", "text/css; charset=utf-8"),
+                "/calculator.js": ("calculator.js", "text/javascript; charset=utf-8"),
+                **{
+                    f"/fonts/{font.name}": (f"fonts/{font.name}", "font/woff2")
+                    for font in WEB.glob("fonts/*.woff2")
+                },
             }
             if path in static:
                 name, mime = static[path]
@@ -147,7 +144,7 @@ def wrap_handler(base, database):
                         rows = [
                             dict(r)
                             for r in db.execute(
-                                "SELECT id,test_id,revision,status,created_at FROM analysis_plans ORDER BY created_at DESC LIMIT 100"
+                                "SELECT id,test_id,revision,status,created_at,json_extract(payload,'$.question') AS question FROM analysis_plans ORDER BY created_at DESC LIMIT 100"
                             )
                         ]
                         return self.reply(200, {"items": rows, "limit": 100})
@@ -160,12 +157,12 @@ def wrap_handler(base, database):
                 return super().do_POST()
             try:
                 if (
-                    self.headers.get("X-Portfolio-Client") != "browser"
+                    self.headers.get("X-Workbench-Client") != "browser"
                     or self.headers.get_content_type() != "application/json"
                 ):
                     return self.reply(
                         403,
-                        {"error": "JSON requests require X-Portfolio-Client: browser"},
+                        {"error": "JSON requests require X-Workbench-Client: browser"},
                     )
                 if (
                     self.headers.get("Transfer-Encoding")

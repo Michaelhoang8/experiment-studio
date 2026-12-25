@@ -37,7 +37,7 @@ jobs:
         if: always()
         with:
           name: process-recovery-${{ matrix.os }}-${{ matrix.python }}
-          path: evidence/process-recovery.json
+          path: runtime/process-recovery.json
   source-and-numerics:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -50,22 +50,23 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -r requirements.txt
+      - run: python -m headlines.measure && git diff --exit-code --stat headlines
       - run: python scripts/build_archive.py
       - run: python scripts/verify_archive.py
       - run: python scripts/verify_sql.py
       - run: python scripts/qualify_oracle_mutations.py
       - run: python scripts/qualify_analysis.py --output runtime/reproduced-cases.json.gz
-      - run: python scripts/verify_archive.py --cases runtime/reproduced-cases.json.gz --report evidence/reproduced-reconciliation.json
+      - run: python scripts/verify_archive.py --cases runtime/reproduced-cases.json.gz --report runtime/reproduced-reconciliation.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: source-and-numerical-reconciliation
           path: |
-            evidence/archive-import.json
-            evidence/independent-reconciliation.json
-            evidence/reproduced-reconciliation.json
-            evidence/sql-reconciliation.json
-            evidence/oracle-mutations.json
+            runtime/archive-import.json
+            runtime/independent-reconciliation.json
+            runtime/reproduced-reconciliation.json
+            runtime/sql-reconciliation.json
+            runtime/oracle-mutations.json
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -79,14 +80,14 @@ jobs:
           python-version: '3.13'
       - run: pip install -r requirements.txt playwright==1.58.0
       - run: python -m playwright install --with-deps chromium
+      - run: python headlines/browser_check.py
       - run: python scripts/verify_browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: actual-browser-evidence
+          name: browser-check
           path: |
             runtime/browser/workflow.json
             runtime/browser/*.png
             runtime/browser/*.json
-            runtime/browser/video/
             runtime/browser/server.log

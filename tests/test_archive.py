@@ -27,8 +27,8 @@ from lab.statistics import (
     holm,
     allocation_diagnostic,
 )
-from portfolio.db import connect
-from portfolio.validation import ConflictError, NotFoundError
+from workbench.db import connect
+from workbench.validation import ConflictError, NotFoundError
 
 
 class NumericalTests(unittest.TestCase):

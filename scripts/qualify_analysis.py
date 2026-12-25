@@ -10,14 +10,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from portfolio.db import connect
+from workbench.db import connect
 from lab.archive import test_detail
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", default="data/experiment-studio.db")
-    parser.add_argument("--output", default="evidence/analysis-cases.json.gz")
+    parser.add_argument("--output", default="tests/analysis-cases.json.gz")
     args = parser.parse_args()
     with closing(connect(args.database)) as db:
         all_ids = [r[0] for r in db.execute("SELECT id FROM archive_tests")]

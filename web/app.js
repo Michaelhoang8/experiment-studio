@@ -2,13 +2,13 @@ const $ = (id) => document.getElementById(id);
 const number = new Intl.NumberFormat("en-CA");
 const pct = (value, digits = 2) =>
   value === null ? "—" : `${(value * 100).toFixed(digits)}%`;
-const pp = (value) => `${value > 0 ? "+" : ""}${(value * 100).toFixed(3)} pp`;
+const pp = (value) => `${value > 0 ? "+" : ""}${(value * 100).toFixed(2)} in 100`;
 const reasons = {
-  publisher_notice_window: "Publisher randomization warning window",
-  fewer_than_two_arms: "Fewer than two packages",
-  zero_impressions: "A package has no impressions",
-  missing_headline: "Missing headline",
-  missing_image_identifier: "Missing image identifier",
+  publisher_notice_window: "May not have been fair",
+  fewer_than_two_arms: "Only one headline",
+  zero_impressions: "A headline was never shown",
+  missing_headline: "No headline on record",
+  missing_image_identifier: "No picture on record",
 };
 const state = {
   month: "",
@@ -24,6 +24,26 @@ const state = {
   createRequest: null,
   busy: false,
 };
+
+const day = (date) =>
+  new Date(`${date}T12:00:00`).toLocaleDateString("en-CA", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
+// Says in words whether any headline beat the one it was compared with.
+function verdict(report) {
+  if (!report.eligible) return "No winner for this one";
+  const sure = report.comparisons.filter((c) => c.holm_p <= report.alpha);
+  if (!sure.length) return "Too close to call";
+  const letter = (uid) =>
+    String.fromCharCode(65 + report.arms.findIndex((a) => a.uid === uid));
+  const best = sure.reduce((a, b) => (b.difference > a.difference ? b : a));
+  return best.difference > 0
+    ? `${letter(best.uid)} beat ${letter(report.baseline_uid)}`
+    : `Nothing beat ${letter(report.baseline_uid)}`;
+}
 
 function node(tag, className = "", text = "") {
   const result = document.createElement(tag);
@@ -53,7 +73,7 @@ async function request(url, body) {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "X-Portfolio-Client": "browser",
+            "X-Workbench-Client": "browser",
           },
           body: JSON.stringify(body),
         },
@@ -83,7 +103,7 @@ function invalidateDetail() {
   state.report = null;
   disableLink("export");
   $("save-plan").disabled = true;
-  $("forest").replaceChildren(node("div", "empty", "Loading source counts…"));
+  $("forest").replaceChildren(node("div", "empty", "Loading…"));
   $("source-records").replaceChildren();
   $("analysis-detail").replaceChildren();
   $("exclusion").hidden = true;
@@ -102,13 +122,13 @@ function resetPlan() {
 function renderOverview() {
   const s = state.summary;
   $("archive-total").textContent =
-    `${number.format(s.totals.experiments)} experiments · ${number.format(s.totals.arms)} packages · ${number.format(s.totals.impressions)} impressions`;
+    `${number.format(s.totals.experiments)} tests, ${number.format(s.totals.arms)} headlines, shown ${number.format(s.totals.impressions)} times`;
   const maximum = Math.max(...s.months.map((m) => m.experiments));
   const ruler = $("month-ruler");
   ruler.replaceChildren();
   for (const month of s.months) {
     const button = node("button");
-    button.title = `${month.month}: ${number.format(month.experiments)} experiments; ${number.format(month.flagged)} flagged by notice`;
+    button.title = `${month.month}: ${number.format(month.experiments)} tests, ${number.format(month.flagged)} of them maybe unfair`;
     button.setAttribute("aria-label", button.title);
     button.setAttribute("aria-pressed", String(state.month === month.month));
     button.classList.toggle("active", state.month === month.month);
@@ -134,14 +154,14 @@ function renderOverview() {
     node(
       "p",
       "quality-intro",
-      `${number.format(s.totals.eligible)} experiments pass the project’s source-quality rules. ${number.format(s.totals.notice_flagged)} fall inside the publisher’s warning window.`,
+      `${number.format(s.totals.eligible)} tests count. ${number.format(s.totals.notice_flagged)} may not have been fair.`,
     ),
   );
   const table = node("table", "quality-table");
   const head = node("tr");
   head.append(
-    node("th", "", "Source quality group"),
-    node("th", "", "Experiments"),
+    node("th", "", "Why"),
+    node("th", "", "Tests"),
   );
   table.append(head);
   for (const group of s.quality) {
@@ -153,7 +173,7 @@ function renderOverview() {
         "",
         keys.length
           ? keys.map((key) => reasons[key] || key).join(" + ")
-          : "Eligible under the project rules",
+          : "Counts",
       ),
       node("td", "", number.format(group.experiments)),
     );
@@ -164,7 +184,7 @@ function renderOverview() {
     node(
       "p",
       "quality-limit",
-      "Missing package identifiers are retained but excluded from inference. Eligibility does not establish valid original randomization, independent people or fixed-horizon stopping.",
+      "Tests that were left out are still here to look at. They just don’t get a winner.",
     ),
   );
 }
@@ -175,8 +195,8 @@ async function loadList() {
   invalidateDetail();
   state.selected = null;
   resetPlan();
-  $("selected-title").textContent = "Package comparison";
-  $("selected-meta").textContent = "LOADING ARCHIVE";
+  $("selected-title").textContent = "Which one won?";
+  $("selected-meta").textContent = "Loading";
   $("experiment-list").replaceChildren(node("div", "empty", "Loading…"));
   const q = new URLSearchParams({
     q: $("search").value,
@@ -188,7 +208,7 @@ async function loadList() {
   try {
     const result = await request(`/api/archive/experiments?${q}`);
     if (revision !== state.listRevision) return;
-    $("list-count").textContent = `${number.format(result.total)} experiments`;
+    $("list-count").textContent = `${number.format(result.total)} tests`;
     $("page-number").textContent = result.total
       ? `${state.offset + 1}–${Math.min(state.offset + 40, result.total)}`
       : "0";
@@ -200,12 +220,12 @@ async function loadList() {
       const button = node("button", "experiment-item");
       button.dataset.id = item.id;
       button.append(
-        node("span", "date", `${item.created_date} · ${item.partition}`),
-        node("span", "title", item.headline || "Missing source headline"),
+        node("span", "date", `${day(item.created_date)}`),
+        node("span", "title", item.headline || "No headline on record"),
         node(
           "span",
           "meta",
-          `${item.arm_count} packages · ${number.format(item.impressions)} impressions`,
+          `${item.arm_count} headlines, shown ${number.format(item.impressions)} times`,
         ),
       );
       button.addEventListener("click", () => selectExperiment(item.id));
@@ -213,11 +233,11 @@ async function loadList() {
     }
     if (result.items.length) selectExperiment(result.items[0].id);
     else {
-      $("selected-meta").textContent = "NO MATCHES";
+      $("selected-meta").textContent = "Nothing found";
       $("forest").replaceChildren(
-        node("div", "empty", "No experiments match these filters."),
+        node("div", "empty", "No tests match. Try another word or month."),
       );
-      list.append(node("div", "empty", "No matches"));
+      list.append(node("div", "empty", "Nothing found"));
     }
   } catch (error) {
     if (revision === state.listRevision) message(error.message);
@@ -252,21 +272,21 @@ async function loadDetail(baseline) {
       const option = node(
         "option",
         "",
-        `${String.fromCharCode(65 + index)} · source row ${arm.ordinal}`,
+        `${String.fromCharCode(65 + index)} ${(arm.headline || "No headline on record").slice(0, 60)}`,
       );
       option.value = arm.uid;
       $("baseline").append(option);
     });
     $("baseline").value = report.baseline_uid;
     $("selected-meta").textContent =
-      `${report.experiment.created_date} · ${report.experiment.partition.toUpperCase()} · ${report.arms.length} PACKAGES`;
-    $("selected-title").textContent = `Experiment ${id.slice(-8)}`;
+      `${day(report.experiment.created_date)}, ${report.arms.length} headlines`;
+    $("selected-title").textContent = verdict(report);
     enableLink("export", `/api/archive/experiments/${id}/export?${q}`);
     $("save-plan").disabled =
       !report.eligible || state.plan?.status === "frozen";
     $("exclusion").hidden = report.eligible;
     $("exclusion").textContent =
-      `Outcome comparisons withheld: ${report.blockers.map((key) => reasons[key] || key).join("; ")}. Raw package counts remain available.`;
+      `No winner here: ${report.blockers.map((key) => reasons[key] || key).join("; ")}. The raw counts are still shown.`;
     renderAnalysis();
     renderPlan();
   } catch (error) {
@@ -277,12 +297,12 @@ async function loadDetail(baseline) {
 function chartLine(domain, interval, estimate, baseline = false, inner = null) {
   const label =
     estimate === null
-      ? "Rate undefined: no impressions. No rate marker or interval is drawn."
+      ? "Never shown, so there is no rate to draw."
       : inner
-        ? `Rate difference ${pp(estimate)}. Pointwise Newcombe interval ${pp(inner[0])} to ${pp(inner[1])}. Bonferroni family interval ${pp(interval[0])} to ${pp(interval[1])}.`
+        ? `Gap ${pp(estimate)}. Range on its own ${pp(inner[0])} to ${pp(inner[1])}. Range allowing for every comparison ${pp(interval[0])} to ${pp(interval[1])}.`
         : interval
-          ? `Observed rate ${pct(estimate, 3)}. Pointwise Wilson interval ${pct(interval[0], 3)} to ${pct(interval[1], 3)}.`
-          : `Observed rate ${pct(estimate, 3)}. Intervals withheld.`;
+          ? `Clicked: ${pct(estimate, 3)}. Range ${pct(interval[0], 3)} to ${pct(interval[1], 3)}.`
+          : `${pct(estimate, 3)} clicked. No range shown.`;
   const drawing = svg("svg", {
     viewBox: "0 0 500 42",
     preserveAspectRatio: "none",
@@ -298,7 +318,7 @@ function chartLine(domain, interval, estimate, baseline = false, inner = null) {
         x2: 8 + i * 121,
         y1: 0,
         y2: 42,
-        stroke: "#51353c",
+        stroke: "#c4c4c4",
         "stroke-dasharray": "2 4",
       }),
     );
@@ -309,7 +329,7 @@ function chartLine(domain, interval, estimate, baseline = false, inner = null) {
         x2: scale(0),
         y1: 0,
         y2: 42,
-        stroke: "#b69b9e",
+        stroke: "#525252",
       }),
     );
   if (interval) {
@@ -319,7 +339,7 @@ function chartLine(domain, interval, estimate, baseline = false, inner = null) {
         x2: scale(interval[1]),
         y1: 20,
         y2: 20,
-        stroke: inner ? "#9e727e" : "#ffa082",
+        stroke: inner ? "#8a8a8a" : "#141414",
         "stroke-width": inner ? 3 : 4,
       }),
     );
@@ -330,7 +350,7 @@ function chartLine(domain, interval, estimate, baseline = false, inner = null) {
           x2: scale(point),
           y1: 13,
           y2: 27,
-          stroke: "#c98092",
+          stroke: "#141414",
           "stroke-width": 1.5,
         }),
       );
@@ -342,8 +362,8 @@ function chartLine(domain, interval, estimate, baseline = false, inner = null) {
         x2: scale(inner[1]),
         y1: 20,
         y2: 20,
-        stroke: "#ffa082",
-        "stroke-width": 5,
+        stroke: "#141414",
+        "stroke-width": 6,
       }),
     );
   if (estimate !== null)
@@ -352,8 +372,8 @@ function chartLine(domain, interval, estimate, baseline = false, inner = null) {
         cx: scale(estimate),
         cy: 20,
         r: baseline ? 5 : 6,
-        fill: baseline ? "#1c1015" : "#ffa082",
-        stroke: "#ffa082",
+        fill: baseline ? "#ffffff" : "#e2001a",
+        stroke: "#e2001a",
         "stroke-width": 2,
       }),
     );
@@ -362,7 +382,7 @@ function chartLine(domain, interval, estimate, baseline = false, inner = null) {
 
 function renderAxis(domain, contrasts) {
   const row = node("div", "forest-axis");
-  row.append(node("span", "axis-label", "HEADLINE + IMAGE PACKAGE"));
+  row.append(node("span", "axis-label", "Headline"));
   const drawing = svg("svg", {
     viewBox: "0 0 500 32",
     preserveAspectRatio: "none",
@@ -375,9 +395,9 @@ function renderAxis(domain, contrasts) {
     const text = svg("text", {
       x,
       y: 18,
-      fill: "#b69b9e",
-      "font-size": 12,
-      "font-family": "Sora",
+      fill: "#525252",
+      "font-size": 14,
+      "font-family": "Asap",
       "text-anchor": i === 0 ? "start" : i === 4 ? "end" : "middle",
     });
     text.textContent = contrasts
@@ -401,25 +421,25 @@ function renderAnalysis() {
   $("forest").hidden = sources;
   $("source-records").hidden = !sources;
   $("plot-caption").textContent = sources
-    ? `Source ID ${report.experiment.id}`
+    ? `Record ${report.experiment.id}`
     : contrasts
-      ? "Absolute rate difference · percentage points"
-      : "Clicks / impressions";
+      ? "Difference in clicks per 100 times shown"
+      : "Clicks out of times shown";
   const confidence = Math.round((1 - report.alpha) * 100);
   $("confidence-label").textContent = sources
-    ? "Original fields, unchanged values"
+    ? "Exactly as published"
     : !report.eligible
-      ? "Descriptive counts only"
+      ? "Counts only"
       : contrasts
-        ? `${confidence}% pointwise + Bonferroni family intervals`
-        : `${confidence}% pointwise Wilson intervals`;
+        ? `Thick line: ${confidence}% range. Thin line: allowing for every comparison`
+        : `The line is the ${confidence}% range`;
   if (sources) renderSource();
   else {
     const forest = $("forest");
     forest.replaceChildren();
     if (contrasts && !report.eligible)
       forest.append(
-        node("div", "empty", "Comparisons are withheld for this experiment."),
+        node("div", "empty", "This test doesn’t get a winner."),
       );
     else {
       const maximum = contrasts
@@ -437,6 +457,11 @@ function renderAnalysis() {
         ? [-maximum, maximum]
         : [0, Math.min(1, maximum)];
       forest.append(renderAxis(domain, contrasts));
+      const pictures = new Map(
+        [...new Set(report.arms.map((a) => a.image_id).filter(Boolean))].map(
+          (image, i) => [image, i + 1],
+        ),
+      );
       report.arms.forEach((arm, index) => {
         const comparison = report.comparisons.find((c) => c.uid === arm.uid);
         if (contrasts && !comparison) return;
@@ -448,13 +473,13 @@ function renderAnalysis() {
         );
         const label = node("div");
         label.append(
-          node("p", "arm-label", arm.headline || "Missing source headline"),
+          node("p", "arm-label", arm.headline || "No headline on record"),
         );
         label.append(
           node(
             "div",
             "arm-sub",
-            `${baseline ? "COMPARATOR · " : ""}Row ${number.format(arm.ordinal)} · Image ${arm.image_id ? arm.image_id.slice(-8) : "unavailable"}`,
+            `${baseline ? "The others are compared with this one. " : ""}Picture ${pictures.get(arm.image_id) || "missing"}`,
           ),
         );
         heading.append(label);
@@ -481,8 +506,8 @@ function renderAnalysis() {
           ),
         );
         const p = contrasts
-          ? `Holm p = ${formatP(comparison.holm_p)}`
-          : `${number.format(arm.clicks)} / ${number.format(arm.impressions)}`;
+          ? comparison.holm_p <= report.alpha ? "a real difference" : "could be luck"
+          : `${number.format(arm.clicks)} of ${number.format(arm.impressions)}`;
         values.append(node("span", "", p));
         plot.append(values);
         row.append(heading, plot);
@@ -494,11 +519,11 @@ function renderAnalysis() {
   details.replaceChildren();
   const family = node("div");
   family.append(
-    node("b", "", `${report.family_size} contrasts in this family`),
+    node("b", "", `${report.family_size} ${report.family_size === 1 ? "comparison" : "comparisons"} made at once`),
     node(
       "div",
       "",
-      "Default comparator: first source row, not the editor’s selected package.",
+      "The more you compare, the bigger a gap has to be to count.",
     ),
   );
   const allocation = node("div");
@@ -507,19 +532,19 @@ function renderAnalysis() {
       "b",
       "",
       report.allocation.status === "calculated"
-        ? `Equal-allocation diagnostic · p ${formatP(report.allocation.p_value)}`
-        : "Equal-allocation diagnostic unavailable",
+        ? report.allocation.p_value < 0.001 ? "Readers were not shared out evenly" : "Readers were shared out evenly"
+        : "Too few readers to check the split",
     ),
     node(
       "div",
       "",
-      "Assumes equal independent allocations. This is not a randomization verdict.",
+      "An uneven split can mean the test itself was broken.",
     ),
   );
   details.append(family, allocation);
   $("method-note").textContent = !report.eligible
-    ? "Outcome comparisons and intervals are withheld by the source-quality rules. Original counts remain available for inspection. The equal-allocation diagnostic is conditional and does not validate randomization."
-    : `${report.caveat} ${contrasts ? "The thin outer interval uses Bonferroni; the thick inner interval is pointwise. Holm decisions and Bonferroni intervals are different procedures." : "A package can change both headline and image. Its rate difference is not a headline-only effect."}`;
+    ? "This test was left out, so its counts are shown without a winner."
+    : `Nobody recorded when or why each test was stopped. ${contrasts ? "The verdict uses Holm’s correction and the thin line uses Bonferroni’s, so now and then they disagree." : "If the picture changed too, the headline may not deserve the credit."}`;
 }
 
 function formatP(value) {
@@ -532,7 +557,7 @@ function renderSource() {
     node(
       "p",
       "source-caption",
-      `Input SHA-256: ${state.report.input_sha256}. “Winner” is the editor’s selection; the publisher’s “significance” column is not a statistical p-value.`,
+      "“Winner” is the one an editor picked. The “significance” column is the site’s own score, not a chance of luck.",
     ),
   );
   state.report.arms.forEach((arm, index) => {
@@ -541,15 +566,15 @@ function renderSource() {
       node(
         "summary",
         "",
-        `Package ${String.fromCharCode(65 + index)} · ${arm.partition} · source row ${arm.ordinal}`,
+        `${String.fromCharCode(65 + index)}. ${arm.headline || "No headline on record"}`,
       ),
     );
     const table = node("table", "source-table");
     for (const [key, value] of Object.entries(arm.source_fields)) {
       const row = node("tr");
       row.append(
-        node("th", "", key || "publisher row index"),
-        node("td", "", value || "(empty source field)"),
+        node("th", "", key || "row"),
+        node("td", "", value || "(empty)"),
       );
       table.append(row);
     }
@@ -575,21 +600,21 @@ function renderPlan() {
   $("save-plan").disabled =
     !state.report?.eligible || plan?.status === "frozen" || state.busy;
   $("save-plan").textContent = plan
-    ? "Save revised specification"
-    : "Save specification";
+    ? "Save changes"
+    : "Save";
   $("plan-status").textContent = plan
-    ? `${plan.status.toUpperCase()} · VERSION ${plan.revision}`
-    : "UNSAVED RETROSPECTIVE SPECIFICATION";
+    ? `${plan.status === "frozen" ? "Locked" : "Saved"}, version ${plan.revision}`
+    : "Not saved";
   $("plan-info").textContent = plan
-    ? `${plan.id} · Source ${plan.payload.input_sha256.slice(0, 16)}. Retrospective specification, not preregistration.`
-    : "Saving is not preregistration. Source counts and the entire contrast family are bound to each version.";
+    ? plan.status === "frozen" ? "This version can’t be changed any more." : "Lock it when you’re done, so it can’t be changed later."
+    : "Each save keeps the numbers it was made from. Locking one stops it being changed later.";
   if (plan) {
     for (const event of plan.history)
       $("plan-history").append(
         node(
           "li",
           "",
-          `Version ${event.revision} · ${event.action} · ${event.at.slice(0, 19).replace("T", " ")} UTC`,
+          `Version ${event.revision}, ${{ created: "saved", create: "saved", revise: "changed", revised: "changed", freeze: "locked", frozen: "locked" }[event.action] || event.action} ${event.at.slice(0, 16).replace("T", " ")} UTC`,
         ),
       );
     if (plan.status === "frozen")
@@ -609,13 +634,13 @@ async function savedPlans() {
       const button = node(
         "button",
         "saved-plan",
-        `${plan.status} · version ${plan.revision} · ${plan.id}`,
+        `${plan.status === "frozen" ? "Locked" : "Saved"}, version ${plan.revision}: ${plan.question}`,
       );
       button.addEventListener("click", () => loadPlan(plan.id));
       $("saved-plans").append(button);
     }
     if (!data.items.length)
-      $("saved-plans").append(node("p", "", "No saved specifications."));
+      $("saved-plans").append(node("p", "", "Nothing saved yet."));
   } catch (error) {
     message(error.message);
   }
@@ -672,7 +697,7 @@ async function savePlan(event) {
       $("question").value = plan.payload.question;
     }
     await savedPlans();
-    message("Retrospective specification saved.");
+    message("Saved.");
   } catch (error) {
     message(error.message);
   } finally {
@@ -688,7 +713,7 @@ async function freezePlan() {
   if (
     Object.keys(current).some((key) => current[key] !== state.plan.payload[key])
   ) {
-    message("Save your revised options before freezing.");
+    message("Save your changes before locking.");
     return;
   }
   const id = state.plan.id;
@@ -701,7 +726,7 @@ async function freezePlan() {
     });
     if (state.plan?.id === id) state.plan = plan;
     await savedPlans();
-    message("Version frozen. Its source-bound analysis can now be exported.");
+    message("Locked. You can download it now.");
   } catch (error) {
     message(error.message);
   } finally {

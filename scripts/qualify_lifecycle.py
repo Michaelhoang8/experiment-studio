@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 from archive_fixture import fixture
 from lab.archive import import_archive
-from portfolio.db import connect
+from workbench.db import connect
 
 CHILD = """
 import json,sys,time
@@ -96,7 +96,8 @@ def main():
         "scope": "Real child process termination and SQLite recovery on nine controlled test arms. No publisher or browser evidence is substituted.",
         "cases": results,
     }
-    (ROOT / "evidence/process-recovery.json").write_text(
+    (ROOT / "runtime").mkdir(exist_ok=True)
+    (ROOT / "runtime/process-recovery.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(report))

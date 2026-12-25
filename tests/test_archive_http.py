@@ -8,7 +8,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from archive_fixture import populated
-from portfolio.server import handler_for
+from workbench.server import handler_for
 
 
 class ArchiveHTTPTests(unittest.TestCase):
@@ -17,7 +17,7 @@ class ArchiveHTTPTests(unittest.TestCase):
         cls.folder = tempfile.TemporaryDirectory()
         cls.database, _, _, _ = populated(cls.folder.name)
         cls.server = ThreadingHTTPServer(
-            ("127.0.0.1", 0), handler_for(cls.database, api_key="")
+            ("127.0.0.1", 0), handler_for(cls.database)
         )
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()
@@ -31,7 +31,7 @@ class ArchiveHTTPTests(unittest.TestCase):
         cls.folder.cleanup()
 
     def call(self, path, body=None, headers=None):
-        options = {"Content-Type": "application/json", "X-Portfolio-Client": "browser"}
+        options = {"Content-Type": "application/json", "X-Workbench-Client": "browser"}
         options.update(headers or {})
         data = (
             json.dumps(body).encode()
@@ -106,7 +106,7 @@ class ArchiveHTTPTests(unittest.TestCase):
                 status, _, _ = self.call("/api/archive/plans", body)
                 self.assertEqual(status, 400)
         self.assertEqual(
-            self.call("/api/archive/plans", valid, {"X-Portfolio-Client": ""})[0], 403
+            self.call("/api/archive/plans", valid, {"X-Workbench-Client": ""})[0], 403
         )
 
     def test_actual_persisted_plan_freeze_and_errors(self):
@@ -164,14 +164,15 @@ class ArchiveHTTPTests(unittest.TestCase):
         )
         self.assertEqual(self.call("/api/archive/plans/unknown_1234")[0], 404)
 
-    def test_static_paths_legacy_and_traversal(self):
+    def test_static_paths_and_traversal(self):
         for path in (
             "/",
-            "/legacy",
+            "/calculator",
             "/lab.js",
             "/lab.css",
-            "/legacy-dark.css",
-            "/fonts/sora.ttf",
+            "/calculator.css",
+            "/calculator.js",
+            "/fonts/passion-one-latin-700-normal.woff2",
         ):
             self.assertEqual(self.call(path)[0], 200)
         for path in (

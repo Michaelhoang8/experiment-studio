@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Check a test of yours</title>
+    <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/calculator.css" />
+    <script type="module" src="/calculator.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a href="/calculator" class="wordmark">Check a test of yours</a>
+      <nav><a href="/">Look up any headline test</a></nav>
+    </header>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <main class="sums">
+      <section>
+        <h1>Did the new one really do better?</h1>
+        <form id="experiment-form">
+          <label class="wide">What did you test?<input name="name" required maxlength="120" value="Shorter sign-up page" /></label>
+          <fieldset>
+            <legend>The old one</legend>
+            <label>People who saw it<input name="a_visitors" type="number" min="1" max="1000000000" required value="2400" /></label>
+            <label>People who said yes<input name="a_conversions" type="number" min="0" max="1000000000" required value="180" /></label>
+          </fieldset>
+          <fieldset>
+            <legend>The new one</legend>
+            <label>People who saw it<input name="b_visitors" type="number" min="1" max="1000000000" required value="2400" /></label>
+            <label>People who said yes<input name="b_conversions" type="number" min="0" max="1000000000" required value="222" /></label>
+          </fieldset>
+          <button class="primary" type="submit">Check it</button>
+        </form>
+        <div id="results"></div>
+      </section>
+      <section>
+        <h1>How many people do you need?</h1>
+        <p>Work this out before you start. Stopping early because it looks good is the easiest way to fool yourself.</p>
+        <form id="plan-form">
+          <label>How many in 100 say yes now?<input name="baseline" type="number" min="0.01" max="99" step="any" required value="7.5" /></label>
+          <label>Smallest rise worth having, in 100<input name="lift" type="number" min="0.01" max="99" step="any" required value="1" /></label>
+          <button class="primary" type="submit">Work it out</button>
+        </form>
+        <p id="plan" class="big" aria-live="polite"></p>
+        <p class="small">That gives you an 80% chance of noticing a rise that big, and a 5% chance of being fooled when nothing changed.</p>
+      </section>
+    </main>
+  </body>
+</html>
