@@ -1,6 +1,31 @@
 # Experiment Studio
 
-Two tools for telling a real change from ordinary luck. One reads 32,487 headline tests from a news site. The other watches a production line and decides when to stop it.
+Three tools for telling a real difference from ordinary luck. One reads a survey about manners on planes. One watches a production line and decides when to stop it. One reads 32,487 headline tests from a news site.
+
+## Is it rude to recline?
+
+<p align="center"><img src="docs/screenshots/survey.webp" alt="An airline safety card. One hundred seated flyers turn red as they call something rude, and a chart shows men and women disagreeing about babies on planes" width="100%"></p>
+
+In 2014 a news site reported that 41% of flyers think reclining your seat is rude. This project takes the same 1,040 answers and shows how much weight they can carry.
+
+**Download the repo and open [`survey/index.html`](survey/index.html) in a browser.** Nothing to install.
+
+- **The wrong people answered.** Only 11% had stopped at high school, against 42% of adults. Matching the sample to the country moves the answer to **44%**, give or take 5.
+- **Matching has a price.** 837 answers end up worth about **385**.
+- **Most “differences” are luck.** Split nine questions by age, sex, schooling and so on, and 26 of 144 comparisons look real. After allowing for that many tries, **5** do.
+- **What’s left is worth knowing.** 44% of men call it rude to bring a baby on a plane. 18% of women do. And 75% of people who never recline say reclining is rude, against 19% of those who usually do.
+
+Every table can be downloaded as a spreadsheet, with margins and a note on which differences hold up.
+
+<details>
+<summary>How it works, and its limits</summary>
+
+- [`survey/tabulate.py`](survey/tabulate.py) weights people by raking to national figures for sex, age and schooling, widens the margins to match, and applies Holm’s correction across all 144 comparisons.
+- `python -m unittest tests.test_survey` finds the same weights with a general-purpose optimizer, checks the margins by resampling, and reproduces the published 41%.
+- `python -m survey.build` recomputes everything.
+- Weighting fixes only what it’s told about. People who join online panels may differ in other ways, and the heaviest person counts 5.3 times. The survey groups age 60 with 45 to 59, so one fifth of the 60 to 64 group moves down to match.
+- Survey: [FiveThirtyEight](https://github.com/fivethirtyeight/data/tree/master/flying-etiquette-survey), collected by SurveyMonkey, CC BY 4.0. Country figures: [2010 Census, table DP-1](https://files.hawaii.gov/dbedt/census/Census_2010/demographic/demo_profile/2010demoprof_us.pdf), and the March 2013 Current Population Survey through [NCES table 104.30](https://nces.ed.gov/programs/digest/d13/tables/dt13_104.30.asp). Font: Figtree, SIL Open Font License.
+</details>
 
 ## Stop the line?
 

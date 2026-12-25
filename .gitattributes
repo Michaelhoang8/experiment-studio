@@ -11,3 +11,4 @@ archive/LICENSE-CC-BY-4.0.txt -text -whitespace
 *.woff2 binary
 linewatch/source/*.DAT -text
 linewatch/page/*-OFL.txt -text -whitespace
+survey/page/*-OFL.txt -text -whitespace
